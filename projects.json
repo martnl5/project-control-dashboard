@@ -1,0 +1,150 @@
+[
+  {
+    "id": "aluvio",
+    "name": "ALUVIO",
+    "domain": "aluvio.store",
+    "color": "#35d5b0",
+    "description": "Webshop, voorraad & marketing",
+    "url": "https://aluvio.store/",
+    "aliases": [
+      "ALUVIO"
+    ],
+    "workspaces": []
+  },
+  {
+    "id": "klus",
+    "trackApp": true,
+    "defaultAppLanguage": "nl",
+    "name": "Klusrekentools",
+    "domain": "klusrekentools.nl",
+    "color": "#599cff",
+    "description": "Calculators, zoekverkeer & content",
+    "url": "https://klusrekentools.nl/",
+    "websites": [
+      {
+        "domain": "klusrekentools.nl",
+        "url": "https://klusrekentools.nl/"
+      },
+      {
+        "domain": "klusrekentools.be",
+        "url": "https://klusrekentools.be/"
+      },
+      {
+        "domain": "heimwerkrechner.de",
+        "url": "https://heimwerkrechner.de/",
+        "ga4PropertyId": "563581913"
+      },
+      {
+        "domain": "calcubati.fr",
+        "url": "https://calcubati.fr/"
+      }
+    ],
+    "aliases": [
+      "klusrekentools",
+      "klusrekenapp",
+      "heimwerkrechner",
+      "CalcuBati"
+    ],
+    "workspaces": []
+  },
+  {
+    "id": "nas",
+    "ga4PropertyId": "563532233",
+    "trackApp": true,
+    "defaultAppLanguage": "en",
+    "name": "FilesToNAS",
+    "domain": "filestonas.com",
+    "color": "#b194ff",
+    "description": "Android-app, website, releases & groei",
+    "url": "https://filestonas.com/",
+    "aliases": [
+      "FilesToNAS",
+      "Files To NAS"
+    ],
+    "workspaces": []
+  },
+  {
+    "id": "euro",
+    "ga4PropertyId": "563586412",
+    "trackApp": true,
+    "name": "FilesToEuro",
+    "domain": "filestoeuro.eu",
+    "color": "#f6bb61",
+    "description": "Android-app, website, providers & validatie",
+    "url": "https://filestoeuro.eu/",
+    "aliases": [
+      "FilesToEuro",
+      "Files To Euro"
+    ],
+    "workspaces": []
+  },
+  {
+    "id": "scan",
+    "ga4PropertyId": "563617771",
+    "trackApp": true,
+    "defaultAppLanguage": "en",
+    "name": "ScanToNAS",
+    "domain": "scantonas.eu",
+    "color": "#f18cae",
+    "description": "Scanner-app, website, ontwikkeling & releases",
+    "url": "https://scantonas.eu/",
+    "aliases": [
+      "ScanToNAS",
+      "Scan To NAS"
+    ],
+    "workspaces": []
+  },
+  {
+    "id": "overig",
+    "name": "Overige projecten",
+    "domain": "Automatisch verzameld",
+    "color": "#a8b4c8",
+    "description": "Chats en activiteiten zonder eenduidige projectmatch",
+    "aliases": [],
+    "workspaces": []
+  },
+  {
+    "id": "dashboard",
+    "name": "Dashboard",
+    "domain": "Lokaal project",
+    "color": "#a8b4c8",
+    "description": "NAS-dashboard op http://192.168.178.142:3080/. Lees INSTALLATIESTATUS.md; eerdere Google/Search Console-status kan verouderd zijn. Deze migratie wijzigt projectlocaties en statusnotities, geen integratiegegevens. Windows-logger moet de nieuwe bronroot volgen.",
+    "aliases": [
+      "Dashboard"
+    ],
+    "workspaces": []
+  },
+  {
+    "id": "kidnook",
+    "name": "KidNook",
+    "domain": "Lokaal project",
+    "color": "#a8b4c8",
+    "description": "Bestaande Android-bron inclusief onopgeslagen/losse bestanden behouden. Nog geen geldige HEAD-commit in deze bron gevonden bij migratie; niet als verloren geschiedenis of afgeronde release beschrijven. Eerst docs en bestaande taken lezen.",
+    "aliases": [
+      "KidNook"
+    ],
+    "workspaces": []
+  },
+  {
+    "id": "martnl",
+    "name": "Martnl",
+    "domain": "Lokaal project",
+    "color": "#a8b4c8",
+    "description": "Bestaande websitebron en aparte Cowork-variant behouden. Voor inhoudelijk vervolg eerst verschillen en bestaande rapporten beoordelen. Geen publicatie uitgevoerd.",
+    "aliases": [
+      "Martnl"
+    ],
+    "workspaces": []
+  },
+  {
+    "id": "woningonderhoud",
+    "name": "Woningonderhoud",
+    "domain": "Lokaal project",
+    "color": "#a8b4c8",
+    "description": "Bestaande Flutter-bron en lokale wijzigingen behouden. Lees projectdocs en controleer git status voor vervolg. Geen nieuwe build of publicatie uitgevoerd.",
+    "aliases": [
+      "Woningonderhoud"
+    ],
+    "workspaces": []
+  }
+]

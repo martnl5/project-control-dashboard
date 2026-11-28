@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080f1e">
+  <meta name="description" content="Jouw projecten, cijfers en vervolgstappen op één plek. Privé op je eigen NAS.">
+  <title>Project Control · Jouw dashboard</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/layout.css">
+  <script src="/layout.js" defer></script>
+  <script src="/demo.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/push-client.js" defer></script>
+</head>
+<body>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <section id="login-screen" class="login-screen">
+    <div class="login-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="login-symbol">P<span>↗</span></div><div class="art-caption">PROJECT CONTROL<br><strong>PROJECTEN EN VERKOOP</strong></div></div>
+    <div class="login-card">
+      <div class="brand"><span class="brand-mark">P</span><div>PROJECT <strong>CONTROL</strong><small>JOUW PROJECTEN. ÉÉN OVERZICHT.</small></div></div>
+      <span class="eyebrow">JE EIGEN WERKPLEK</span>
+      <h1>Aanmelden</h1>
+      <p>Open je projectdashboard op je NAS.</p>
+      <form id="login-form" method="post" action="#"><input class="visually-hidden" type="text" name="username" autocomplete="username" value="Project Control" tabindex="-1" aria-hidden="true"><label for="password">Dashboardwachtwoord</label><input id="password" name="password" type="password" autocomplete="current-password" required minlength="14" maxlength="256" placeholder="Voer je wachtwoord in"><p id="login-error" class="error-text" role="alert"></p><button class="button primary" type="submit">Open mijn dashboard <span>↗</span></button></form>
+      <div class="private-note"><span class="green-dot"></span> Privéomgeving · Geen cijfers zonder bron</div>
+    </div>
+  </section>
+  <div id="application" class="application" hidden>
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="#overview" aria-label="Project Control overzicht"><span class="brand-mark">P</span><div>PROJECT <strong>CONTROL</strong><small>JOUW PERSOONLIJKE DASHBOARD</small></div></a>
+      <span class="nav-label">WERKPLEK</span>
+      <nav id="navigation" aria-label="Hoofdnavigatie"></nav>
+      <div class="sidebar-bottom"><div class="nas-card"><span class="green-dot"></span><strong>Op jouw NAS</strong><small>Eigen opslag · XS2000</small></div><button id="demo-toggle" class="text-button" type="button">Demo-modus</button><button id="logout" class="text-button">Uitloggen <span>↗</span></button><span class="version">PROJECT CONTROL / V1.2.2</span></div>
+    </aside>
+    <button id="mobile-menu-backdrop" class="sidebar-backdrop" type="button" aria-label="Menu sluiten" hidden></button>
+    <div class="workspace">
+      <header class="topbar"><div class="header-left"><button id="menu-toggle" class="icon-button mobile-menu" aria-label="Menu openen" aria-expanded="false">☰</button><span id="topbar-breadcrumb" class="breadcrumb">Werkplek <span>/</span> <strong id="breadcrumb-title">Overzicht</strong></span><div id="overview-topbar" class="overview-topbar" hidden><div class="overview-topbar-label"><strong>Projectoverzicht</strong><time id="overview-date" class="date-label"></time></div><button class="button primary overview-topbar-task" data-action="new-task" type="button">Nieuwe taak</button><button id="overview-sync" class="icon-button overview-topbar-refresh" data-action="sync" type="button" aria-label="Dashboard bijwerken" title="Bijwerken">↻</button></div></div><div class="header-right"><label class="search-box"><span id="search-icon"></span><input id="search" type="search" placeholder="Zoek projecten, taken, chats…" aria-label="Zoek projecten, taken en chattitels"><kbd>/</kbd></label><div id="layout-toggle-host" class="layout-toggle-host"></div><span class="header-divider"></span><div class="avatar" aria-label="Persoonlijke werkplek">M</div><div class="user-label"><strong>Mijn werkplek</strong><span>Beheerder</span></div></div></header>
+      <section id="notification-center" class="notification-center" aria-live="polite" aria-label="Nieuwe meldingen" hidden></section>
+      <nav id="mobile-navigation" class="mobile-navigation" aria-label="Snelle navigatie"></nav>
+      <main id="main" tabindex="-1"><div class="loading">Dashboard laden…</div></main>
+      <footer class="footer"><span>PROJECT <strong>CONTROL</strong><span class="footer-caption"> · Privé op je NAS</span></span><span>Projecten · Verkoop · Activiteit</span></footer>
+    </div>
+  </div>
+  <dialog id="change-dialog" class="modal"><form id="change-form"><div class="modal-heading"><div><span class="eyebrow">LOGBOEK</span><h2>Nieuwe wijziging</h2></div><button class="icon-button close-dialog" type="button" aria-label="Sluiten">×</button></div><label for="change-text">Wat is er veranderd?</label><input id="change-text" name="text" required maxlength="240" placeholder="Bijvoorbeeld: SEO-titels warmtepomp-pagina aangepast"><div class="form-grid"><div><label for="change-type">Soort</label><select id="change-type" name="type"><option value="website">Website</option><option value="app">App</option><option value="promotie">Promotie (reel, Pinterest, advertentie)</option></select></div><div><label for="change-project">Website of app</label><select id="change-project" name="project"></select></div><div><label for="change-date">Datum</label><input id="change-date" name="date" type="date" required></div></div><div class="modal-actions"><button class="button subtle close-dialog" type="button">Annuleren</button><button class="button primary" type="submit">Vastleggen</button></div></form></dialog>
+  <dialog id="task-dialog" class="modal"><form id="task-form"><div class="modal-heading"><div><span class="eyebrow">VAN IDEE NAAR ACTIE</span><h2>Nieuwe taak</h2></div><button class="icon-button close-dialog" type="button" aria-label="Sluiten">×</button></div><label for="task-title">Wat wil je doen?</label><input id="task-title" name="title" required maxlength="240" placeholder="Bijvoorbeeld: thuisbatterijcalculator onderzoeken"><label for="task-project">Project</label><select id="task-project" name="project"></select><div class="form-grid"><div><label for="task-priority">Prioriteit</label><select id="task-priority" name="priority"><option value="normaal">Normaal</option><option value="hoog">Hoog</option><option value="laag">Laag</option></select></div><div><label for="task-due">Deadline (optioneel)</label><input id="task-due" name="due" type="date"></div></div><div class="modal-actions"><button class="button subtle close-dialog" type="button">Annuleren</button><button class="button primary" type="submit">Taak toevoegen</button></div></form></dialog>
+  <dialog id="connection-dialog" class="modal"><div id="connection-content"></div></dialog>
+  <dialog id="play-usage-dialog" class="modal"><form id="play-usage-form"><div class="modal-heading"><div><span class="eyebrow">GOOGLE PLAY CONSOLE</span><h2>Statistiek importeren</h2></div><button class="icon-button close-dialog" type="button" aria-label="Sluiten">×</button></div><p class="muted">Importeer de CSV-export van één app en één Play Console-statistiek. De waarden blijven apart opgeslagen per app en datum.</p><label for="play-usage-app">App</label><select id="play-usage-app" name="appId" required></select><label for="play-usage-metric">Statistiek in het CSV-bestand</label><select id="play-usage-metric" name="metric" required><option value="monthlyActiveUsers">Maandelijks actieve gebruikers (MAU)</option><option value="dailyActiveUsers">Dagelijks actieve gebruikers (DAU)</option><option value="activeDevices">Actieve apparaten met installatie</option></select><label for="play-usage-file">Play Console-CSV</label><input id="play-usage-file" name="file" type="file" accept=".csv,text/csv" required><small>Gebruik een export zonder land- of apparaatuitsplitsing. Maximaal 200 kB.</small><div class="modal-actions"><button class="button subtle close-dialog" type="button">Annuleren</button><button class="button primary" type="submit">Importeren</button></div></form></dialog>
+  <dialog id="log-dialog" class="modal wide-modal"><form id="log-form"><div class="modal-heading"><div><span class="eyebrow">PROJECTGEHEUGEN</span><h2>Chat of notitie bewaren</h2></div><button class="icon-button close-dialog" type="button" aria-label="Sluiten">×</button></div><p class="muted">Deze inhoud wordt lokaal versleuteld opgeslagen. Niet automatisch naar AI gestuurd. Verwijder wachtwoorden en sleutels vóór import.</p><label for="log-title">Titel</label><input id="log-title" name="title" maxlength="180" required placeholder="Bijvoorbeeld: bespreking calculatorplanning"><div class="form-grid"><div><label for="log-project">Project</label><select id="log-project" name="project"></select></div><div><label for="log-source">Bron</label><input id="log-source" name="source" maxlength="100" placeholder="Bijvoorbeeld: ChatGPT-export" value="Handmatig aangeleverd"></div></div><label for="log-file">Tekstbestand laden (optioneel, .txt/.md/.json)</label><input id="log-file" type="file" accept=".txt,.md,.json,text/plain,application/json"><label for="log-content">Chattekst of projectnotitie · maximaal 50.000 tekens</label><textarea id="log-content" name="content" rows="10" maxlength="50000" required placeholder="Plak de relevante chat of projectnotitie hier…"></textarea><div class="modal-actions"><button class="button subtle close-dialog" type="button">Annuleren</button><button class="button primary" type="submit">Bewaren op mijn NAS</button></div></form></dialog>
+  <dialog id="log-reader" class="modal wide-modal"><div id="log-reader-content"></div></dialog>
+</body>
+</html>

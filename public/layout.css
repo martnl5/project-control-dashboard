@@ -1,0 +1,1295 @@
+.layout-toolbar {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;margin:0 0 20px;background:#10233b;border:1px solid #345475;border-radius:10px;position:sticky;top:0;z-index:15;}
+.layout-toolbar p {flex-basis:100%;font-size:12px;color:#b0c5df;margin:4px 0;}
+.layout-toggle-host {display:flex;align-items:center;flex-shrink:0;}
+.layout-toggle-host .button {min-height:34px;padding:6px 10px;font-size:11px;}
+.layout-toggle-host button[aria-pressed=true] {background:#244775;border-color:#69a4ff;}
+.layout-toggle-short {display:none;}
+.phone-push-panel {display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 20px;margin-bottom:16px;}
+.phone-push-panel h2 {font-size:13px;margin:0 0 5px;}
+.phone-push-panel p {font-size:10px;color:#91a7c4;margin:0;line-height:1.6;}
+.push-controls {display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0;}
+.push-controls small {max-width:340px;color:#a8bbd4;font-size:10px;line-height:1.6;}
+.push-enabled {color:#62ddaf;font-size:10px;}
+.push-controls .text-button {min-height:40px;padding:8px 12px;border:1px solid #304866;border-radius:7px;}
+@media(max-width:820px){.topbar{gap:10px;}.header-left{flex-shrink:0;}.header-right{flex:1;min-width:0;gap:8px;}.header-right .search-box{width:auto;min-width:0;flex:1;}}
+@media(max-width:560px){.layout-toggle-long{display:none;}.layout-toggle-short{display:inline;}.layout-toggle-host .button{padding:6px 8px;}}
+.layout-item {min-width:0;position:relative;}
+.layout-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important;align-items:start;}
+.layout-item[data-layout-block=true][data-layout-width=small] {width:min(100%,420px);}
+.layout-item[data-layout-block=true][data-layout-width=medium] {width:min(100%,800px);}
+.layout-item[hidden] {display:none!important;}
+.layout-item>.layout-card {width:100%;min-height:100%;}
+.layout-card-sized {overflow:auto!important;overscroll-behavior:contain;}
+.layout-editing {outline:2px dashed #69a4ff;outline-offset:2px;}
+.layout-card-tools {position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:8px;background:#193352;border-bottom:1px solid #4773a1;}
+.layout-card-tools button {padding:5px 8px;min-height:32px;font-size:10px;}
+.layout-card-tools button[aria-pressed=true] {background:#365e91;color:white;border-color:#79b1ff;}
+.layout-resize-handle {position:absolute;z-index:8;bottom:0;right:0;width:48px;height:48px;background:#244775;color:white;border:1px solid #80b9ff;border-radius:12px 0 8px 0;font-size:28px;cursor:nwse-resize;touch-action:none;}
+.layout-editing>.layout-card {padding-bottom:48px;}
+.layout-card .sales-figure svg {height:180px;min-height:0;}
+.notification-center {margin:10px 31px 0;}
+.commerce-summary {display:flex;align-items:center;gap:16px;padding:9px 12px;border:1px solid #2a405c;border-radius:9px;background:#102037;margin-bottom:7px;}
+.order-status {display:grid;gap:3px;flex-shrink:0;font-size:12px;}
+.order-status small {font-size:10px;color:#9cacc3;}
+.orders-clear strong {color:#54d9ad;}
+.orders-pending strong {color:#ff7e89;}
+.orders-unknown strong {color:#ffcf7a;}
+.income-summary {margin-left:auto;min-width:0;}
+.income-summary summary {cursor:pointer;display:grid;gap:3px;color:#54d9ad;}
+.income-summary summary small {color:#b4c4da;font-size:10px;}
+.income-summary summary strong {font-size:16px;overflow-wrap:anywhere;}
+.income-summary p {font-size:11px;max-width:550px;color:#b4c4da;}
+.last-updated-inline {font-size:11px;color:#a6bad2;line-height:1.4;}
+@media(max-width:700px){.commerce-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px;}.income-summary{grid-column:1/-1;margin:0;border-top:1px solid #2a405c;padding-top:6px;}.income-summary summary{display:flex;align-items:center;justify-content:space-between;gap:10px;}.income-summary summary strong{font-size:14px;text-align:right;}.order-status{font-size:12px;}.order-status small{font-size:9px;}.last-updated-inline{display:inline-block!important;font-size:10px;max-width:180px;}}
+.notification-ribbon {display:grid;grid-template-columns:135px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid #624b2a;border-left:3px solid #ffb454;border-radius:9px;background:#1d2230;box-shadow:0 8px 24px #0002;}
+.notification-label {display:flex;align-items:center;gap:8px;color:#ffcf7a;}
+.notification-label>svg {width:18px;height:18px;flex:0 0 18px;}
+.notification-label strong,.notification-label small {display:block;}
+.notification-label strong {font-size:11px;}
+.notification-label small {margin-top:3px;color:#bba67d;font-size:9px;}
+.notification-items {display:flex;align-items:stretch;gap:8px;min-width:0;}
+.notification-item {display:flex;align-items:center;gap:8px;flex:1 1 200px;min-width:0;padding:6px 8px;border:1px solid #584b35;border-radius:7px;background:#0f1b2c;}
+.notification-dot {width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#ffb454;}
+.notification-install .notification-dot {background:#54d9ad;}
+.notification-sale .notification-dot {background:#68a6ff;}
+.notification-copy {display:grid;gap:2px;min-width:0;}
+.notification-copy strong {color:#edf3fd;font-size:10px;}
+.notification-copy span {overflow:hidden;color:#b0bfd3;font-size:9px;text-overflow:ellipsis;white-space:nowrap;}
+.notification-copy small {color:#8498b4;font-size:8px;}
+.notification-action {flex:0 0 auto;font-size:9px;font-weight:650;white-space:nowrap;}
+.notification-read {min-height:34px;padding:6px 10px;font-size:10px;}
+.notification-more {align-self:center;flex:0 0 auto;color:#ffcf7a;font-size:10px;white-space:nowrap;}
+.mobile-fold {margin:0 0 10px;border:1px solid #243750;border-radius:10px;background:#0d182a;overflow:hidden;}
+.mobile-fold>summary {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:11px 14px;cursor:pointer;list-style:none;touch-action:manipulation;}
+.mobile-fold>summary::-webkit-details-marker {display:none;}
+.mobile-fold>summary>span:first-child {display:block;min-width:0;}
+.mobile-fold>summary strong,.mobile-fold>summary small {display:block;}
+.mobile-fold>summary strong {color:#e1eafa;font-size:13px;}
+.mobile-fold>summary small {margin-top:4px;color:#899db9;font-size:10px;line-height:1.4;}
+.mobile-fold-indicator {position:relative;width:22px;height:22px;flex:0 0 22px;border:1px solid #304866;border-radius:7px;background:#13243b;}
+.mobile-fold-indicator::before,.mobile-fold-indicator::after {position:absolute;top:10px;left:6px;width:8px;height:1px;background:#b8cce6;content:"";}
+.mobile-fold-indicator::after {transform:rotate(90deg);}
+.mobile-fold[open] .mobile-fold-indicator::after {display:none;}
+.mobile-fold[open]>summary {border-bottom:1px solid #243750;background:#12233a;}
+.mobile-fold-content {padding:10px;}
+.mobile-fold-content>.section-heading:first-child {margin-top:2px;}
+@media(max-width:700px){.layout-grid{grid-template-columns:minmax(0,1fr)!important;}.layout-item {grid-column:1!important;width:100%!important;max-width:100%;}.layout-toolbar{position:static;}.layout-card-tools button{min-height:40px;}.layout-resize-handle{width:52px;height:52px;}}
+@media(max-width:700px){.phone-push-panel{align-items:flex-start;flex-direction:column;gap:12px;padding:14px;margin-bottom:12px;}.push-controls{width:100%;}.push-controls>.button,.push-controls>.text-button{min-height:42px;}.push-controls small{max-width:none;}}
+
+/* Phone layout: ignore desktop card heights and keep navigation to one compact row. */
+.sidebar-backdrop {display:none;}
+@media(max-width:700px){
+  #application,.workspace {min-width:0;max-width:100%;overflow-x:clip;}
+  .sidebar-backdrop:not([hidden]) {display:block;position:fixed;inset:0;z-index:19;width:100%;height:100%;padding:0;border:0;border-radius:0;background:rgb(1 7 16 / 62%);backdrop-filter:blur(2px);}
+  .sidebar {z-index:20;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom));}
+  .sidebar {touch-action:pan-y;-webkit-overflow-scrolling:touch;}
+  html.mobile-menu-open,html.mobile-menu-open body {overflow:hidden;overscroll-behavior:none;}
+  .topbar {height:56px;min-height:56px;padding:0 9px;gap:6px;}
+  .header-left,.header-right {gap:6px;}
+  .mobile-menu {width:38px;height:38px;flex-basis:38px;font-size:20px;}
+  .breadcrumb strong {display:block;max-width:110px;overflow:hidden;text-overflow:ellipsis;font-size:12px;}
+  .header-right {flex:1;}
+  .search-box {width:auto;min-width:0;flex:1;padding:7px 8px;gap:6px;}
+  .search-box input {font-size:10px;}
+  .layout-toggle-host .button {min-height:34px;padding:5px 7px;font-size:10px;}
+  main {padding:16px 12px calc(16px + env(safe-area-inset-bottom));min-height:calc(100dvh - 56px);}
+  .mobile-fold-content .mobile-fold {margin-top:8px;}
+  .page-heading {gap:10px;margin-bottom:15px;}
+  .page-heading h1 {font-size:22px;letter-spacing:-.5px;}
+  .page-heading p {font-size:11px;line-height:1.5;}
+  .heading-actions {width:100%;justify-content:flex-start;gap:7px;}
+  .heading-actions .button {min-height:40px;padding:8px 10px;font-size:11px;}
+  .status-strip {margin-bottom:12px;align-items:flex-start;}
+  .status-strip .status-left {flex-wrap:wrap;line-height:1.5;}
+  .metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:13px;}
+  .metrics.layout-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  .metrics.layout-grid>.layout-item {grid-column:auto!important;}
+  .metric,.metric:last-child {grid-column:auto;min-height:98px;padding:12px 11px;}
+  .metric-value {font-size:23px;}
+  .metric-label {font-size:9px;line-height:1.35;margin-bottom:8px;padding-right:24px;}
+  .metric-meta {font-size:8px;line-height:1.35;margin-top:6px;}
+  .metric-icon {top:10px;right:9px;width:24px;height:24px;}
+  .dashboard-grid,.bottom-grid,.view-grid,.growth-board,.sales-board,.projects-grid,.affiliate-sites,.affiliate-statuses,.tasks-layout,.ai-layout {grid-template-columns:minmax(0,1fr)!important;gap:10px;}
+  .dashboard-grid>.panel:last-child {grid-column:auto;}
+  .panel-heading {padding:14px 13px 9px;}
+  .panel-body {padding:3px 13px 13px;}
+  .panel-footer {padding:9px 13px;font-size:9px;}
+  .chart {height:150px;}
+  .portfolio-heading {padding:15px 13px 7px;}
+  .portfolio-heading h2 {font-size:16px;}
+  .portfolio-controls {padding:9px 12px 5px;}
+  .portfolio-legend {padding-inline:12px;}
+  .portfolio-note {margin:10px 13px 13px;}
+  .connection-card,.project-card,.affiliate-site,.ai-card {padding:15px;}
+  .connection-card .button,.heading-actions .button,.modal-actions .button {min-height:42px;}
+  .connection-chips {gap:7px;}
+  .connection-chip {min-height:48px;padding:9px;font-size:9px;}
+  .tasks-panel {padding:3px 14px 12px;}
+  .task-row {gap:9px;padding:13px 0;}
+  .task-id {font-size:9px;}
+  .affiliate-table-scroll {max-width:100%;}
+  .affiliate-report table {min-width:570px;}
+  .modal {width:calc(100% - 20px);max-height:calc(100dvh - 20px);padding:17px;}
+  .mobile-navigation {grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:row;gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom));}
+  .mobile-nav-link {position:relative;min-width:0;min-height:44px;gap:3px;border-radius:7px;font-size:9px;}
+  .mobile-nav-link svg {width:16px;height:16px;}
+  .mobile-nav-task {border:0;background:transparent;color:#9bbfff;font-family:inherit;cursor:pointer;}
+  .mobile-nav-task span {white-space:normal;font-size:8px;line-height:1.1;}
+  .mobile-nav-count {position:absolute;top:0;right:calc(50% - 24px);min-width:14px;padding:1px 3px;border-radius:8px;background:#254b7b;color:#d7e6ff;font-size:8px;line-height:1.2;}
+  .workspace {padding-bottom:calc(55px + env(safe-area-inset-bottom));}
+  #toast {bottom:calc(60px + env(safe-area-inset-bottom));}
+  .notification-center {position:sticky;top:56px;z-index:14;margin:0;padding:7px 10px 0;background:#091323;}
+  .notification-ribbon {grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:9px;}
+  .notification-label {grid-column:1;grid-row:1;}
+  .notification-items {grid-column:1/-1;grid-row:2;display:grid;gap:5px;}
+  .notification-item {display:grid;grid-template-columns:8px minmax(0,1fr);gap:7px;padding:7px;}
+  .notification-dot {grid-column:1;grid-row:1;align-self:start;margin-top:4px;}
+  .notification-copy {grid-column:2;grid-row:1;}
+  .notification-copy span {white-space:normal;overflow:visible;font-size:10px;line-height:1.4;}
+  .notification-copy small {font-size:9px;}
+  .notification-action {grid-column:2;grid-row:2;justify-self:start;margin-top:2px;font-size:10px;}
+  .notification-read {grid-column:2;grid-row:1;justify-self:end;min-height:34px;}
+  .notification-more {justify-self:start;}
+  /* A desktop compact/height choice must never turn a phone card into a tiny scroll box. */
+  .layout-item,.layout-item[data-layout-block=true] {width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;grid-column:1/-1!important;}
+  .layout-item>.layout-card,.layout-item>.layout-card.layout-card-sized {width:100%;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overscroll-behavior:auto;}
+  .layout-card .sales-figure svg {height:150px;}
+  .layout-card-tools {position:static;gap:5px;padding:7px;}
+  .layout-card-tools button {min-height:38px;padding:6px 8px;font-size:10px;}
+  .layout-resize-handle {width:44px;height:44px;font-size:23px;}
+  .layout-editing>.layout-card {padding-bottom:40px;}
+}
+@media(max-width:380px){
+  .breadcrumb strong {max-width:56px;}
+  .search-box {padding-inline:6px;}
+  .search-box input {font-size:9px;}
+  .layout-toggle-host .button {padding-inline:5px;font-size:9px;}
+  .mobile-nav-link {font-size:8px;}
+  .metrics {gap:6px;}
+}
+.commerce-summary {display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:22px;row-gap:5px;}
+.brand-bol {color:#6aa8ff;}
+.brand-shopify {color:#f4ecd8;}
+.income-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:center;}
+.income-figure {display:grid;gap:3px;min-width:0;}
+.income-figure small {font-size:11px;color:#becbda;}
+.income-figure .brand-bol {color:#6aa8ff;}
+.income-figure .brand-shopify {color:#f4ecd8;}
+.income-figure strong {color:#2eae82;font-size:16px;font-weight:750;overflow-wrap:anywhere;}
+.income-total {border-left:1px solid #36516a;padding-left:12px;}
+.income-total strong {font-size:19px;}
+.commerce-summary .income-summary {grid-column:1/-1;margin:0;padding:0;border:0;}
+.commerce-summary .income-summary summary {display:block;font-size:10px;color:#9db1c9;}
+.commerce-summary .income-summary p {max-width:none;margin:6px 0;}
+@media(max-width:700px){
+  .commerce-summary {grid-template-columns:1fr 1fr;column-gap:12px;row-gap:6px;}
+  .income-grid {grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-top:1px solid #2a405c;padding-top:6px;}
+  .income-figure small {font-size:10px;}
+  .income-figure strong {font-size:13px;}
+  .income-total {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border:0;border-top:1px solid #2a405c;padding:5px 0 0;}
+  .income-total strong {font-size:17px;}
+}
+
+/* Phone polish: compact top block, readable type, 40px+ touch targets, tap feedback. */
+.mobile-nav-link,.nav-link,.order-status,.income-figure,.notification-action,.notification-item,.mobile-fold>summary {transition:background-color .12s ease,border-color .12s ease,transform .12s ease;}
+@media(max-width:700px){
+  /* The menu must cover the bottom bar, otherwise "Uitloggen" is hidden behind it. */
+  .sidebar {z-index:40;}
+  .sidebar-backdrop:not([hidden]) {z-index:39;}
+  .nav-link {min-height:46px;font-size:13px;}
+  .nav-link:active {background:#15263f;}
+  .sidebar .text-button {min-height:44px;align-items:center;font-size:12px;}
+
+  .topbar {padding:0 10px;gap:8px;}
+  .mobile-menu {width:42px;height:42px;flex-basis:42px;}
+  .breadcrumb strong {font-size:13px;}
+  .search-box {min-height:40px;padding:0 10px;}
+  .search-box input {font-size:12px;text-overflow:ellipsis;}
+  .layout-toggle-host .button {min-height:40px;padding:0 10px;font-size:11px;}
+
+  /* Only the short sales summary stays pinned; a list of notifications scrolls with the page. */
+  .notification-center {padding:6px 10px 0;}
+  .notification-center:has(.notification-ribbon) {position:static;}
+  .commerce-summary {padding:6px 10px 4px;row-gap:4px;margin-bottom:6px;border-radius:10px;}
+  .order-status {align-content:center;min-height:36px;margin:0 -4px;padding:0 4px;border-radius:7px;font-size:13px;text-decoration:none;}
+  .order-status small {font-size:10px;}
+  .income-grid {gap:4px;padding-top:4px;}
+  .income-figure {align-content:center;min-height:36px;margin:0 -4px;padding:0 4px;border-radius:7px;text-decoration:none;}
+  .income-figure small {font-size:11px;white-space:nowrap;}
+  .income-figure strong {font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.1px;}
+  .income-total {min-height:30px;margin:0;padding:4px 0 0;}
+  .income-total strong {font-size:18px;}
+  .order-status:active,.income-figure:not(.income-total):active {background:#1a2e4a;}
+  .commerce-summary .income-summary summary {display:flex;align-items:center;min-height:28px;font-size:11px;}
+
+  .notification-ribbon {gap:6px;padding:8px 9px 9px;}
+  .notification-label strong {font-size:13px;}
+  .notification-label small {font-size:10px;}
+  .notification-read {min-height:40px;padding:0 13px;font-size:12px;}
+  .notification-items {gap:6px;}
+  .notification-item {grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:9px;padding:7px 7px 7px 10px;border-radius:8px;}
+  .notification-dot {align-self:center;margin:0;}
+  .notification-copy {gap:1px;}
+  .notification-copy strong {font-size:12px;}
+  .notification-copy span {display:-webkit-box;overflow:hidden;font-size:11.5px;line-height:1.35;-webkit-box-orient:vertical;-webkit-line-clamp:2;}
+  .notification-copy small {font-size:10px;}
+  .notification-action {display:inline-flex;align-items:center;grid-column:3;grid-row:1;justify-self:end;min-height:40px;margin:0;padding:0 10px;border:1px solid #2c4568;border-radius:8px;background:#13243b;font-size:11px;text-decoration:none;}
+  .notification-action:active {background:#1d3556;border-color:#4a76ad;}
+
+  main {padding-top:12px;}
+  .page-heading {gap:8px;margin-bottom:12px;}
+  .page-heading h1 {line-height:1.15;margin:0;}
+  .page-heading p {margin:4px 0 0;font-size:12px;}
+  .heading-actions {align-items:center;}
+  .heading-actions .button {min-height:42px;padding:0 13px;font-size:12px;}
+  .last-updated-inline {font-size:11px!important;}
+  .status-strip {font-size:10px;margin-bottom:10px;}
+  .metric-label {font-size:10.5px;}
+  .metric-meta {font-size:10px;}
+  .panel-footer {font-size:10px;}
+  .task-check {width:22px;height:22px;border-radius:6px;font-size:13px;}
+  .task-id {font-size:10px;}
+  .mobile-fold>summary:active {background:#15263f;}
+
+  .mobile-navigation {padding:4px 6px calc(4px + env(safe-area-inset-bottom));}
+  .mobile-nav-link {min-height:48px;font-size:10px;border-radius:9px;}
+  .mobile-nav-link svg {width:18px;height:18px;}
+  .mobile-nav-link {font-size:9px;}
+  .mobile-overview-refresh {display:inline-grid;width:32px;height:32px;flex:0 0 32px;padding:0;font-size:0;}
+  .mobile-overview-refresh svg {width:16px;height:16px;}
+  .mobile-overview-refresh[hidden] {display:none;}
+  .mobile-refresh-time:not([hidden]) {display:inline-block;max-width:58px;overflow:hidden;font-size:9px!important;white-space:nowrap;}
+  .overview-heading {display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .overview-heading>div:first-child {min-width:0}
+  .overview-heading h1 {margin:0;font-size:20px;line-height:1.2}
+  .overview-heading .date-label {margin:3px 0 0;font-size:10px}
+  .overview-heading p {display:none}
+  .overview-heading .heading-actions {margin-left:auto}
+  .status-strip {display:none;}
+  .metrics {grid-auto-rows:1fr;}
+  .metric,.metric:last-child {height:100%;min-height:112px;}
+  .mobile-nav-link:active {background:#13233b;transform:scale(.96);}
+  .mobile-nav-link.active:active {background:#1a3f79;}
+  .workspace {padding-bottom:calc(58px + env(safe-area-inset-bottom));}
+  #toast {bottom:calc(64px + env(safe-area-inset-bottom));}
+}
+@media(max-width:380px){
+  .topbar {padding-inline:7px;gap:4px;}
+  .header-left,.header-right {gap:4px;}
+  .breadcrumb strong {max-width:79px;font-size:10px;}
+  .mobile-refresh-time {max-width:48px;font-size:8px!important;}
+  .search-box {padding:7px 6px;}
+  .search-box input {font-size:10px;}
+  .layout-toggle-host .button {padding:0 8px;font-size:10px;}
+  .income-figure strong {font-size:12.5px;}
+  .income-total strong {font-size:17px;}
+  .notification-item {gap:7px;padding-left:8px;}
+  .notification-action {padding:0 8px;font-size:10.5px;}
+  .mobile-nav-link {font-size:9.5px;}
+}
+
+/* Notifications without an open bol order are informational, not a call to action. */
+.notification-ribbon.notification-info {border-color:#2a405c;border-left-color:#68a6ff;background:#11213a;}
+.notification-info .notification-label {color:#a9c8f5;}
+.notification-info .notification-label small {color:#8aa0bd;}
+.notification-info .notification-item {border-color:#2a405c;}
+.notification-info .notification-more {color:#a9c8f5;}
+
+.push-controls{grid-column:1/-1;display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:4px;}
+.push-controls .button{min-height:40px;font-size:11px;padding:6px 10px;}
+.push-controls small{font-size:11px;color:#a6bad2;}
+.push-enabled{color:#54d9ad;font-size:11px;}
+.push-controls .text-button{min-height:40px;padding:6px 10px;}
+
+/* Visual finetune: aligned panels, readable notifications, compact phone controls. */
+.portfolio-analysis-layout .portfolio-panel {margin-top:0;}
+.segmented button {transition:background-color .12s ease,color .12s ease;}
+.mobile-fold-indicator::after {transition:transform .15s ease,opacity .15s ease;}
+@media(min-width:701px){
+  .notification-ribbon {grid-template-columns:150px minmax(0,1fr) auto;padding:10px 14px;}
+  .notification-label strong {font-size:13px;}
+  .notification-label small {font-size:10px;}
+  .notification-item {gap:10px;padding:8px 12px;}
+  .notification-copy strong {font-size:12px;}
+  .notification-copy span {font-size:11px;}
+  .notification-copy small {font-size:10px;}
+  .notification-action {font-size:11px;padding:6px 4px;}
+  .notification-read {min-height:36px;padding:6px 14px;font-size:11px;}
+  .notification-more {font-size:11px;}
+}
+@media(max-width:700px){
+  /* One consistent 10px rhythm between cards and folds. */
+  .portfolio-analysis-layout {gap:10px;margin-bottom:10px;}
+  .portfolio-analysis-layout>.mobile-fold,.portfolio-analysis-layout .layout-item>.mobile-fold {margin-bottom:0;}
+  .mobile-fold-content>.layout-grid:last-child,.mobile-fold-content>section:last-child {margin-bottom:0;}
+  .mobile-fold>summary strong {font-size:14px;}
+  .mobile-fold>summary small {font-size:11px;}
+
+  /* Chart tabs: one swipeable row instead of a three-row grid. */
+  .portfolio-controls {gap:10px;}
+  .portfolio-controls>.segmented {display:flex;flex-wrap:nowrap;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px;}
+  .portfolio-controls>.segmented::-webkit-scrollbar {display:none;}
+  .portfolio-controls>.segmented button {flex:0 0 auto;min-height:40px;padding:0 13px;font-size:12px;white-space:nowrap;scroll-snap-align:start;}
+  .portfolio-period-control {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 10px;width:100%;font-size:11px;}
+  .portfolio-period-control .segmented {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;min-width:0;}
+  .portfolio-period-control .segmented button {min-height:38px;padding:0 4px;font-size:11.5px;}
+  .portfolio-period-control>.portfolio-period {grid-column:1/-1;font-size:10.5px;}
+  .segmented button:active {background:#1b344f;}
+
+  .empty-state {min-height:128px;padding:16px 14px;gap:6px;}
+  .empty-state svg {width:24px;height:24px;margin-bottom:2px;}
+  .empty-state strong {font-size:13px;}
+
+  /* Connection cards: logo, name and status share one row. */
+  .connection-card {display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:11px;align-items:center;padding:14px;}
+  .connection-card>* {grid-column:1/-1;}
+  .connection-card>.connection-card-top {display:contents;}
+  .connection-card .connection-logo {grid-column:1;grid-row:1;width:34px;height:34px;border-radius:9px;}
+  .connection-card .connection-card-top>:not(.connection-logo) {grid-column:3;grid-row:1;}
+  .connection-card>h2 {grid-column:2;grid-row:1;margin:0;font-size:15px;line-height:1.25;overflow-wrap:anywhere;}
+  .connection-card>p {margin:10px 0 6px;font-size:12px;line-height:1.5;}
+  .connection-card .connection-last {min-height:0;font-size:10.5px;}
+  .connection-card .button {margin-top:10px;}
+}
+
+/* Compact pass: one spacing scale, equal cards per row, clickable cards, 44px touch targets. */
+main {padding:18px 24px 28px;}
+.page-heading {gap:14px;margin-bottom:12px;}
+.status-strip {margin-bottom:10px;}
+.onboarding {padding:11px 15px;margin-bottom:12px;}
+.section-heading {margin:18px 0 10px;}
+.metrics,.dashboard-grid,.bottom-grid,.projects-grid,.growth-board,.sales-board,.portfolio-analysis-layout,.project-detail-top {gap:12px;}
+.metrics,.dashboard-grid,.growth-board,.sales-board,.portfolio-analysis-layout,.project-detail-top {margin-bottom:14px;}
+.bottom-grid {margin-top:14px;}
+.layout-grid {align-items:stretch;}
+.layout-item {display:flex;flex-direction:column;}
+.layout-item>.layout-card {flex:1 1 auto;min-height:0;}
+.metric {min-height:0;padding:13px 14px 12px;}
+.metric-value {margin:2px 0;}
+.panel-heading {padding:13px 15px 9px;}
+.panel-body {padding:4px 15px 13px;}
+.panel-footer {padding:9px 15px;}
+.empty-state {min-height:112px;padding:14px;gap:6px;}
+.empty-state svg {width:24px;height:24px;margin-bottom:2px;}
+.chart {height:170px;}
+.portfolio-heading {padding:15px 17px 6px;}
+.portfolio-controls {padding-inline:17px;}
+.portfolio-chart-wrap {padding-inline:13px;}
+.portfolio-note {margin:8px 17px 13px;}
+.sales-panel-heading {padding:15px 17px 10px;}
+.sales-panel-heading h2 {font-size:19px;margin-top:4px;}
+.sales-panel-footer {padding:10px 17px;}
+.sales-panel-footer p {margin-bottom:8px;}
+.sales-figure {padding:0 12px 6px 8px;}
+.sales-figure svg {min-height:0;}
+.growth-panel {padding-top:13px;}
+.growth-metrics {gap:10px 12px;padding:12px 15px;}
+.growth-metric strong {font-size:21px;margin:3px 0 4px;}
+.growth-chart-empty {min-height:72px;padding:10px;}
+.project-card {padding:15px 16px 13px;}
+.project-description {min-height:0;margin-bottom:0;}
+.project-subsection {margin-top:11px;padding-top:10px;padding-bottom:2px;}
+.project-card-bottom {margin-top:11px;padding-top:9px;}
+.project-detail-top {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch;}
+.project-detail-top>.projects-grid {grid-template-columns:minmax(0,1fr)!important;margin:0;}
+.project-detail-grid.layout-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))!important;}
+.sales-panel .empty-state,.sales-figure .empty-state {min-height:112px;padding:14px;}
+.forecast-panel p {font-size:12px;line-height:1.55;}
+@media(min-width:1400px){.metrics.layout-grid {grid-template-columns:repeat(6,minmax(0,1fr))!important;}}
+.text-link {border:0;background:none;color:var(--blue,#69a4ff);padding:0;cursor:pointer;}
+
+[data-card-link] {cursor:pointer;transition:border-color .14s ease,box-shadow .14s ease,background-color .14s ease;}
+[data-card-link]:hover {border-color:#4f79ad;box-shadow:0 0 0 1px #4f79ad55,0 6px 20px #0004;}
+[data-card-link]:focus-visible {outline:2px solid #8dbbff;outline-offset:2px;border-color:#8dbbff;}
+[data-card-link]:active {background-color:#13233a;}
+.layout-editing [data-card-link] {cursor:default;box-shadow:none;}
+[data-card-link] a,[data-card-link] button,[data-card-link] p,[data-card-link] small,[data-card-link] strong {cursor:auto;}
+[data-card-link] a,[data-card-link] button {cursor:pointer;}
+
+@media(min-width:701px) and (max-width:1100px){
+  main {padding:16px 18px 24px;}
+  .project-detail-top {grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:700px){
+  main {padding:10px 10px calc(14px + env(safe-area-inset-bottom));}
+  .page-heading {gap:8px;margin-bottom:10px;}
+  .section-heading {margin:12px 0 8px;}
+  .metrics,.dashboard-grid,.bottom-grid,.projects-grid,.growth-board,.sales-board,.portfolio-analysis-layout,.project-detail-top,.layout-grid {gap:8px!important;}
+  .metrics,.dashboard-grid,.growth-board,.sales-board,.portfolio-analysis-layout,.project-detail-top {margin-bottom:8px;}
+  .project-detail-top {grid-template-columns:minmax(0,1fr);}
+  .mobile-fold {margin-bottom:8px;}
+  .mobile-fold-content {padding:8px;}
+  .metric,.metric:last-child {min-height:0;padding:11px 11px 10px;}
+  .panel-heading {padding:12px 12px 8px;}
+  .panel-body {padding:2px 12px 12px;}
+  .sales-panel-heading {padding:13px 13px 8px;}
+  .sales-panel-footer {padding:9px 13px;}
+  .growth-metrics {padding:10px 13px;}
+  .project-card {padding:13px;}
+  .chart,.layout-card .sales-figure svg {height:140px;}
+  .onboarding {flex-wrap:wrap;gap:10px;}
+  .heading-actions .last-updated-inline {order:3;}
+  .commerce-summary {padding:2px 10px 0;row-gap:0;}
+  .income-grid {padding-top:0;}
+  .income-total {padding:2px 0 0;}
+
+  /* Touch targets: at least 44 x 44 px. */
+  .button,.heading-actions .button,.layout-toggle-host .button,.section-heading-actions .button,.push-controls .button,.connection-card .button,.modal-actions .button {min-height:44px;}
+  .icon-button,.mobile-menu,.mobile-overview-refresh {min-width:44px;min-height:44px;}
+  .mobile-menu {width:44px;height:44px;flex-basis:44px;}
+  .search-box {min-height:44px;}
+  .segmented button,.portfolio-controls>.segmented button,.portfolio-period-control .segmented button,.filter {min-height:44px;min-width:44px;}
+  .text-button,.project-card .text-button,.sidebar .text-button {min-height:44px;display:inline-flex;align-items:center;width:auto;margin-top:0;}
+  .small-link,.text-link,.project-site a,.connection-chip {min-height:44px;display:inline-flex;align-items:center;}
+  .connection-chip {display:flex;}
+  .notification-read,.notification-action {min-height:44px;}
+  .order-status,.income-figure {min-height:44px;}
+  .commerce-summary .income-summary summary {min-height:44px;}
+  .mobile-fold>summary {min-height:56px;}
+  .task-check,.task-select {position:relative;}
+  .task-check::after {position:absolute;inset:-12px;content:"";}
+  .layout-card-tools button {min-height:44px;min-width:44px;}
+  .project-card-bottom {margin-top:6px;padding-top:4px;}
+  .project-card small a {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;}
+  .income-summary p a {display:inline-block;padding:13px 0;}
+  .section-heading a {display:inline-flex;align-items:center;min-height:44px;}
+}
+
+/* Projectoverzicht: accentkleur, eigen lettertype en datum onder de titel */
+.overview-heading h1{color:#9fd8ff;font-family:"Segoe UI Variable Display","Aptos Display","Segoe UI Semibold",Inter,system-ui,sans-serif;font-weight:650;letter-spacing:-.015em}
+.overview-heading .date-label{display:flex;align-items:center;gap:6px;margin:0 0 5px;color:#8ea4c0;font-size:11px}
+.overview-social-mail{margin:0 0 16px}
+.social-growth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.social-growth-card,.overview-email-card{min-width:0;min-height:170px;display:flex;flex-direction:column;border:1px solid #2a405c;border-radius:12px;background:#101e31;color:inherit;overflow:hidden}
+.social-growth-card .panel-heading,.overview-email-card .panel-heading{min-height:62px}
+.social-growth-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1}
+.social-growth-stats>div{display:grid;align-content:start;gap:5px;min-width:0}
+.social-growth-stats span,.social-growth-stats small,.overview-email-card .panel-body small{color:#91a5c0;font-size:11px;line-height:1.4}
+.social-growth-stats strong,.overview-email-card .panel-body strong{font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.overview-email-card{text-decoration:none!important;transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease}
+.overview-email-card:hover,.overview-email-card:focus-visible{color:inherit;border-color:#5b9cff;background:#14263d;box-shadow:0 0 0 1px #5b9cff44,0 8px 24px #0003;transform:translateY(-2px)}
+.overview-email-card .panel-heading>span{color:#83b7ff;font-size:18px}
+.overview-email-card .panel-body{display:grid;align-content:center;gap:8px;flex:1}
+.overview-email-card .panel-footer{margin-top:auto}
+@media(max-width:900px){.social-growth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-email-card{grid-column:1/-1;min-height:145px}}
+@media(max-width:560px){.social-growth-grid{grid-template-columns:1fr;gap:8px}.overview-email-card{grid-column:auto;min-height:130px}.social-growth-card,.overview-email-card{min-height:140px}.social-growth-stats strong,.overview-email-card .panel-body strong{font-size:18px}}
+
+/* Verdiensten per periode (bol, EUR) */
+.earnings-period{display:grid;gap:10px;margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.03)}
+.earnings-period .segmented{display:flex;flex-wrap:wrap;gap:6px}
+.earnings-period .segmented button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#b9c8dc;font:inherit;font-size:12px;cursor:pointer}
+.earnings-period .segmented button.active,.earnings-period .segmented button[aria-pressed="true"]{background:#1f3a52;border-color:#4f86b3;color:#e7f3ff}
+.earnings-result{display:grid;gap:2px}
+.earnings-result small{font-size:11px;color:#8b9db8;line-height:1.4}
+.earnings-result strong{font-size:22px;color:#e7f3ff;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.earnings-period .segmented button{min-height:44px}}
+.earnings-period .segmented{display:flex;flex-wrap:wrap;grid-template-columns:none;gap:6px;max-width:100%;border:0;background:none;padding:0}
+.earnings-period .segmented button{flex:0 0 auto;width:auto;margin:0}
+.earnings-period{grid-template-columns:minmax(0,1fr)}
+.earnings-period .segmented{width:auto;max-width:100%;min-width:0}
+.earnings-period .segmented{display:flex !important;flex-direction:row !important;flex-wrap:wrap !important;grid-template-columns:none !important;align-items:center;justify-content:flex-start}
+.earnings-period .segmented button{width:auto !important;flex:0 0 auto !important}
+.commerce-summary .earnings-period{grid-column:1/-1;margin-top:8px}
+
+/* Mobiel: bovenste samenvatting max. 25% van het scherm, de rest van de pagina blijft zichtbaar */
+@media (max-width:700px){
+  .commerce-summary{max-height:25vh;max-height:25dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 8px;row-gap:4px}
+  .earnings-period{margin-top:4px;padding:6px;gap:4px}
+  .earnings-period .segmented{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none}
+  .earnings-period .segmented button{min-height:32px !important;padding:0 10px !important;font-size:11px}
+  .earnings-result strong{font-size:17px}
+  .earnings-result small{font-size:10px}
+}
+@media (max-width:700px){
+  .earnings-result{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .earnings-result small:last-child{display:none}
+  .earnings-period{grid-template-columns:minmax(0,1fr)}
+  .commerce-summary .income-summary summary{min-height:32px}
+  .breadcrumb strong{color:#9fd8ff;font-family:"Segoe UI Variable Display","Aptos Display","Segoe UI Semibold",Inter,system-ui,sans-serif;font-weight:650}
+}
+@media (max-width:700px){
+  .commerce-summary{row-gap:2px;padding:4px 8px}
+  .commerce-summary .order-status small{display:none}
+  .commerce-summary .order-status strong{font-size:13px}
+  .commerce-summary .income-grid{gap:4px;padding-top:3px}
+  .commerce-summary .income-figure{gap:0}
+  .commerce-summary .income-figure strong{font-size:14px;line-height:1.15}
+  .commerce-summary .income-figure small{font-size:10px;line-height:1.2}
+  .commerce-summary .income-total{padding:0}
+  .commerce-summary .income-total strong{font-size:17px}
+  .earnings-period{margin-top:2px;padding:4px 6px;gap:3px}
+  .earnings-period .segmented button{min-height:30px !important}
+  .earnings-result strong{font-size:15px}
+  .commerce-summary .income-summary summary{min-height:30px;padding:0}
+}
+@media (max-width:700px){
+  .commerce-summary .order-status{min-height:34px !important;padding:2px 0 !important}
+  .commerce-summary .income-figure{min-height:34px !important;padding:0 !important}
+  .commerce-summary .income-total{min-height:26px !important}
+  .earnings-period{padding:3px 6px}
+  .earnings-period .segmented button{min-height:30px !important}
+}
+@media (max-width:700px){
+  .breadcrumb strong{max-width:118px !important;font-size:12px !important;font-weight:600;letter-spacing:-.01em}
+  .breadcrumb span{padding:0 4px}
+}
+
+/* Overview title and date live in the top bar, beside the task action. */
+#topbar-breadcrumb[hidden],.overview-topbar[hidden]{display:none}
+.overview-topbar{display:flex;align-items:center;gap:12px;min-width:0}
+.overview-topbar-label{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.overview-topbar-label strong{color:#9fd8ff;font-family:"Segoe UI Variable Display","Aptos Display","Segoe UI Semibold",Inter,system-ui,sans-serif;font-size:17px;font-weight:650;line-height:1.1;white-space:nowrap}
+.overview-topbar-label .date-label{display:block;margin:0;color:#8ea4c0;font-size:11px;line-height:1.2;white-space:nowrap}
+.overview-topbar-task{min-height:38px;padding:8px 12px;white-space:nowrap}
+.overview-topbar-refresh{font-size:20px;flex:none}
+@media(max-width:700px){
+  .topbar:has(.overview-topbar:not([hidden])) .header-left{flex:1;min-width:0;gap:5px}
+  .topbar:has(.overview-topbar:not([hidden])) .header-right{flex:0 0 auto}
+  .topbar:has(.overview-topbar:not([hidden])) .search-box,
+  .topbar:has(.overview-topbar:not([hidden])) .header-divider,
+  .topbar:has(.overview-topbar:not([hidden])) .avatar,
+  .topbar:has(.overview-topbar:not([hidden])) .user-label{display:none}
+  .overview-topbar{flex:1;gap:5px;justify-content:space-between}
+  .overview-topbar-label strong{font-size:12px}
+  .overview-topbar-label .date-label{font-size:9px}
+  .overview-topbar-task{min-height:38px;padding:0 7px;font-size:10px}
+  .overview-topbar-refresh{min-width:38px;min-height:38px;width:38px;height:38px}
+  .topbar:has(.overview-topbar:not([hidden])) .layout-toggle-host .button{min-height:38px;padding:0 6px;font-size:10px}
+}
+@media(max-width:380px){
+  .topbar:has(.overview-topbar:not([hidden])) .layout-toggle-host{display:none}
+}
+
+/* Kerncijfers: trend en top 3 websites */
+.metric-trend{display:block;margin-top:2px;font-size:11px;color:#8b9db8}
+.metric-trend.up{color:#4ade80}
+.metric-trend.down{color:#f87171}
+.metric-top{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px}
+.metric-top li{display:flex;justify-content:space-between;gap:8px;font-size:11px;line-height:1.3;color:#b9c8dc}
+.metric-top li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.metric-top li strong{font-variant-numeric:tabular-nums;font-weight:600}
+
+/* Kaartenrij: geen vaste hoogtes, geen schuifbalken, alle kaarten in beeld, kleinere tussenruimte */
+.metrics .layout-item{height:auto!important;max-height:none!important}
+.metrics .layout-item>.layout-card,.metrics .layout-card-sized{height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important}
+.metrics.layout-grid{gap:8px!important;align-items:stretch}
+@media (min-width:701px){.metrics.layout-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}.metrics.layout-grid>.layout-item{grid-column:auto!important}}
+.dashboard-grid,.bottom-grid,.layout-grid{gap:10px!important}
+
+/* Soepeler scrollen op mobiel: geen vervaging achter de vaste onderbalk (achtergrond is al dekkend) */
+@media (max-width:700px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+.metrics.layout-grid>.layout-item{display:flex;flex-direction:column}
+.metrics .metric{flex:1 1 auto;height:auto!important}
+
+/* Mobiel: meldingen en omzetblok scrollen mee in plaats van bovenin te plakken over de inhoud */
+@media (max-width:700px){.notification-center{position:static!important;top:auto}}
+
+/* Mobiel Overzicht: groeiblokken alleen onder Groei; in plaats daarvan klikbare kaarten */
+@media (max-width:700px){
+  .overview-portfolio{display:none!important}
+}
+
+/* Kaarten: rustige omlijning in de kleur van het kanaal (zelfde kleur als het icoon), geen gloed */
+.metrics .metric{--accent:#4a6488;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent)!important;background:#0f1b2c!important;box-shadow:none!important}
+.metrics .metric::before,.metrics .metric::after{display:none!important}
+.metric.teal{--accent:#5ddfdf}
+.metric.purple{--accent:#c3a7ff}
+.metric.green{--accent:#62ddaf}
+.metric.orange{--accent:#efba69}
+.metric.blue{--accent:#6ea8ff}
+.metric.pink{--accent:#f29ac6}
+.metric.indigo{--accent:#a5b0ff}
+.metric.blue .metric-icon{color:#8dbbff;background:#16294a}
+.metric.pink .metric-icon{color:#f29ac6;background:#3d1d33}
+.metric.indigo .metric-icon{color:#a5b0ff;background:#232a52}
+.metrics .metric:hover,.metrics .metric:focus-visible{border-color:var(--accent)!important}
+
+
+/* Mobiel, ook bij grotere systeemtekst:
+   - kaarten zo hoog als hun eigen inhoud (geen rijen die meegroeien met de hoogste kaart)
+   - bovenbalk: titel krijgt ruimte; 'Nieuwe taak' staat al in de onderbalk, bijwerktijd zit in de vernieuwknop
+   - onderbalk groeit mee met de tekst in plaats van labels af te snijden */
+@media (max-width:700px){
+  .metrics,.metrics.layout-grid{grid-auto-rows:auto!important}
+  .metrics .layout-item{height:auto!important;min-height:0!important}
+  .metrics .metric{min-height:0!important}
+  .overview-topbar .last-updated-inline,.overview-topbar-task{display:none!important}
+  .overview-topbar-label strong{font-size:15px}
+  .overview-topbar-label .date-label{font-size:10px}
+  .mobile-nav-link{min-height:44px!important;height:auto;padding:3px 0}
+  .mobile-nav-link span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+/* Mobiel: pagina kan nooit zijwaarts verschuiven */
+@media (max-width:700px){
+  html,body{overflow-x:clip;max-width:100%}
+  .topbar,.topbar .header-left,.topbar .header-right{min-width:0}
+  .topbar{max-width:100vw;overflow:hidden}
+}
+/* Mobiel: geen dubbele titel binnen een uitklapblok (de kop van het blok toont hem al) */
+@media (max-width:700px){.mobile-fold-content>.section-heading>div>h2,.mobile-fold-content>.section-heading>div>p:first-of-type{display:none}}
+
+/* Overzicht: kerncijfers in groepen (ALUVIO, Apps, Websites, Social & mail), strak uitgelijnd */
+.metric-groups{display:grid;gap:16px;margin-bottom:14px;align-items:start}
+.metric-group{min-width:0}
+.metric-group-title{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:#8ea4c0}
+.metric-group-title::after{content:"";flex:1;height:1px;background:#22324a}
+.metric-group>.metrics{margin:0!important;align-items:stretch}
+.metric-group .metrics .metric{height:100%}
+@media (min-width:1100px){
+  .metric-groups{grid-template-columns:2fr 3fr 3fr}
+  .metric-group>.metrics.layout-grid,.metric-group>.metrics{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important}
+}
+@media (max-width:700px){
+  .metric-groups{gap:14px}
+  .metric-group>.metrics,.metric-group>.metrics.layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+}
+
+/* Nieuwe bestelling/verkoop/installatie: kaart licht op in zijn eigen kleur (tot 'Gezien') */
+.metrics .metric.is-new{border:2px solid var(--accent)!important;background:color-mix(in srgb,var(--accent) 10%,#0f1b2c)!important;animation:metric-new 1.6s ease-out 3}
+.metrics .metric.is-new .metric-label::after{content:"Nieuw";margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--accent);color:#08111f;font-size:9px;font-weight:700;letter-spacing:.04em;vertical-align:1px}
+@keyframes metric-new{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){.metrics .metric.is-new{animation:none}}
+
+/* Uitlijning: vaste opbouw per kaart, onderregel altijd onderaan; rijen even hoog */
+.metric-group .metrics .metric{display:flex!important;flex-direction:column}
+.metric-group .metrics .metric .metric-meta{margin-top:auto;padding-top:8px}
+.metric-group .metrics>.layout-item{display:flex;flex-direction:column}
+.metric-group .metrics>.layout-item>.metric{flex:1 1 auto}
+.metric-top a{display:flex;justify-content:space-between;gap:8px;width:100%;color:inherit;text-decoration:none}
+.metric-top a:hover span,.metric-top a:focus-visible span{text-decoration:underline}
+@media (max-width:700px){
+  /* een losse laatste kaart vult de hele rij */
+  .metric-group .metrics>:last-child:nth-child(odd){grid-column:1/-1!important}
+}
+/* Desktop: rij 1 = ALUVIO (2) + Websites (3), rij 2 = Apps (5); alle kaarten even breed en in dezelfde kolommen */
+@media (min-width:1100px){
+  .metric-groups{grid-template-columns:2fr 3fr;column-gap:8px;row-gap:14px}
+  .metric-group[aria-label="ALUVIO"]{order:1}
+  .metric-group[aria-label="Websites"]{order:2}
+  .metric-group[aria-label="Apps"]{order:3;grid-column:1/-1}
+  .metric-group[aria-label="ALUVIO"]>.metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .metric-group[aria-label="Websites"]>.metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .metric-group[aria-label="Apps"]>.metrics{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+.metric-group .metric .metric-label{padding-right:40px}
+/* Apps: 6 kaarten (5 apps + installaties per app), allemaal even groot */
+.metric-top-compact{gap:1px;margin-top:4px}
+.metric-top-compact li{font-size:10.5px;line-height:1.25}
+.metric-group[aria-label="Apps"] .metric .metric-value{line-height:1}
+@media (min-width:1100px){.metric-group[aria-label="Apps"]>.metrics{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+@media (max-width:700px){.metric-group[aria-label="Apps"]>.metrics>:last-child{grid-column:auto!important}}
+/* Kleine kaart 'Installaties per app': alleen titel + lijstje, zelfde hoogte als de andere app-kaarten */
+.metric.compact-list .metric-value,.metric.compact-list .metric-meta{display:none!important}
+.metric.compact-list .metric-label{margin-bottom:4px}
+.metric.compact-list .metric-top-compact{margin-top:0;gap:0}
+.metric.compact-list .metric-top-compact li{font-size:10px;line-height:1.3}
+.metric-group[aria-label="Apps"]>.metrics,.metric-group[aria-label="Apps"]>.metrics.layout-grid{grid-auto-rows:1fr!important}
+/* Mobiel: uitsplitsing verdiensten (bol / Google Play / valuta) weer tonen */
+@media (max-width:700px){.earnings-result{display:grid!important}.earnings-result small:last-child{display:block!important;font-size:10px;line-height:1.35}}
+/* Kaart 'Installaties per app': geen icoon over de getallen; lijst over de volle breedte */
+.metric.compact-list .metric-icon{display:none!important}
+.metric.compact-list .metric-label{padding-right:0!important}
+.metric.compact-list .metric-top-compact li strong{min-width:2ch;text-align:right}
+
+/* Sociale groei (desktop): Instagram + Facebook per profiel + e-mail, smallere kaarten op één rij */
+@media (min-width:901px){
+  .social-growth-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+  .social-growth-card .social-growth-stats{gap:10px}
+}
+.social-growth-card[data-card-link]{cursor:pointer}
+.social-growth-card.social-instagram{border-top:2px solid #f29ac6}
+.social-growth-card.social-facebook{border-top:2px solid #6ea8ff}
+.social-growth-card[data-card-link]:hover,.social-growth-card[data-card-link]:focus-visible{border-color:#5b9cff}
+
+/* Desktop: strakke uitlijning en gelijke, kleinere tussenruimtes op het Overzicht */
+@media (min-width:701px){
+  .metric-groups{align-items:stretch;row-gap:12px;margin-bottom:12px}
+  .metric-group{display:flex;flex-direction:column}
+  .metric-group>.metrics{flex:1 1 auto;grid-auto-rows:1fr!important}
+  .metric-group-title{margin-bottom:6px}
+  .status-strip{margin:10px 0 8px!important}
+  .overview-social-mail>.section-heading,.section-heading{margin:14px 0 8px!important}
+  .overview-social-mail{margin-bottom:12px}
+  .notification-center{margin-bottom:0}
+}
+/* Desktop: sectiekop en ondertitel op één regel (minder lege ruimte) */
+@media (min-width:701px){
+  .section-heading>div:first-child{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}
+  .section-heading>div:first-child>h2{margin:0}
+  .section-heading>div:first-child>p{margin:0}
+}
+
+/* Bovenbalk: bestelstatus (desktop) — niet dubbel in het omzetblok */
+.topbar-orders{display:none}
+@media (min-width:1100px){
+  .topbar-orders{display:flex;align-items:center;gap:8px;margin-left:16px}
+  .topbar-orders .order-status{display:flex;flex-direction:column;justify-content:center;min-height:38px;padding:4px 12px;border:1px solid #22324a;border-radius:10px;background:#0f1b2c;text-decoration:none;color:inherit;white-space:nowrap}
+  .topbar-orders .order-status strong{font-size:12px}
+  .topbar-orders .order-status small{font-size:9.5px;color:#8ea4c0}
+  .topbar-orders .order-status.orders-pending{border-color:#f0b36a}
+  .commerce-summary>.order-status{display:none!important}
+  .commerce-summary{grid-template-columns:minmax(0,1fr)!important}
+}
+
+/* Zijbalk: eerstvolgende open taken */
+.sidebar-tasks{display:grid;gap:6px;margin:18px 0 12px;min-width:0}
+.sidebar-tasks .nav-label{margin-bottom:2px}
+.sidebar-task{display:grid;gap:2px;padding:8px 10px;border:1px solid #22324a;border-radius:9px;background:#0f1b2c;color:inherit;text-decoration:none;min-width:0}
+.sidebar-task strong{font-size:12px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-task small{font-size:10px;color:#8ea4c0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-task:hover,.sidebar-task:focus-visible{border-color:#4f86b3}
+.sidebar-task-more{font-size:11px;color:#8dbbff;text-decoration:none;padding:2px 2px}
+.sidebar-task-empty{font-size:11px;color:#8ea4c0}
+@media (max-width:700px){.sidebar-tasks{display:none}}
+
+/* ===== Mobiel: laatste fine-tuning ===== */
+@media (max-width:700px){
+  /* Bestelstatus als twee compacte labels in de bovenbalk, niet meer in het omzetblok */
+  .overview-topbar .overview-topbar-label{order:1}
+  .overview-topbar .topbar-orders{order:2;display:flex!important;flex-direction:column;gap:3px;margin-left:auto;min-width:0}
+  .overview-topbar .overview-topbar-refresh{order:3}
+  .topbar-orders .order-status{display:block;min-height:0!important;padding:2px 7px;border:1px solid #22324a;border-radius:7px;background:#0f1b2c;color:inherit;text-decoration:none;white-space:nowrap;line-height:1.25}
+  .topbar-orders .order-status strong{font-size:10.5px;font-weight:650}
+  .topbar-orders .order-status small{display:none}
+  .topbar-orders .order-status.orders-pending{border-color:#f0b36a}
+  .commerce-summary>.order-status{display:none!important}
+  .commerce-summary{grid-template-columns:minmax(0,1fr)!important}
+
+  /* Compactere opbouw zonder kleinere tekst */
+  .metric-groups{gap:10px!important;margin-bottom:10px}
+  .metric-group-title{margin:0 0 5px!important;font-size:10.5px}
+  .metric-group>.metrics,.metric-group>.metrics.layout-grid{gap:6px!important}
+  .metric-group .metrics .metric{padding:10px 11px 9px!important}
+  .metric-group .metric .metric-label{margin-bottom:4px;padding-right:36px}
+  .metric-group .metric .metric-icon{top:8px;right:8px;width:26px;height:26px}
+  .metric-group .metric .metric-value{margin:0;font-size:24px;line-height:1.1}
+  .metric-group .metric .metric-meta{padding-top:5px;margin-top:auto}
+  .status-strip{display:none}
+  .notification-center{padding-top:4px}
+}
+@media (max-width:700px){
+  .commerce-summary .income-grid{border-top:0!important;padding-top:2px!important;margin-top:0!important}
+  .metric-group[aria-label="Apps"]>.metrics,.metric-group[aria-label="Apps"]>.metrics.layout-grid{grid-auto-rows:auto!important}
+}
+/* Mobiel: omzetblok volledig zichtbaar (bestelstatus staat in de bovenbalk) */
+@media (max-width:700px){
+  .commerce-summary{max-height:none!important;overflow:visible!important;padding:8px 10px!important}
+  .commerce-summary .income-summary summary{min-height:28px}
+  .earnings-period{margin-top:6px!important}
+}
+@media (max-width:700px){
+  .overview-topbar .overview-topbar-label{flex:0 0 auto}
+  .topbar-orders{flex:0 1 auto;min-width:0}
+  .topbar-orders .order-status{max-width:118px;overflow:hidden;text-overflow:ellipsis}
+}
+/* Omzetblok: periodeknoppen bovenaan, kleine voetnoot voor Shopify en wisselkoersen */
+.commerce-summary>.earnings-period{grid-column:1/-1;margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important}
+.income-footnote{grid-column:1/-1;margin:6px 0 0;font-size:10px;line-height:1.4;color:#7f93ae}
+@media (max-width:700px){.income-footnote{font-size:9.5px}}
+
+/* ===== Overal dezelfde ruimte tussen kaarten + iets dikkere kleurrand ===== */
+:root{--card-gap:10px}
+@media (max-width:700px){:root{--card-gap:6px}}
+.metric-groups{row-gap:calc(var(--card-gap) + 4px)!important;column-gap:var(--card-gap)!important}
+.metrics,.metrics.layout-grid,.metric-group>.metrics,.metric-group>.metrics.layout-grid,
+.social-growth-grid,.dashboard-grid,.bottom-grid,.projects-grid,.growth-board,.sales-board,
+.portfolio-analysis-layout,.project-detail-top,.layout-grid{gap:var(--card-gap)!important}
+.metrics .metric{border-width:2px!important}
+.metrics .metric.is-new{border-width:3px!important}
+.social-growth-card.social-instagram{border-top-width:3px}
+.social-growth-card.social-facebook{border-top-width:3px}
+/* Extra feiten in kaarten (alleen echte waarden) */
+.metric-facts{display:grid;gap:2px;margin:8px 0 0;padding:6px 0 0;border-top:1px solid #22324a}
+.metric-facts>div{display:flex;justify-content:space-between;gap:8px;font-size:11px;line-height:1.35}
+.metric-facts dt{color:#8ea4c0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.metric-facts dd{margin:0;color:#dce8f7;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:700px){.metric-facts>div{font-size:10.5px}}
+/* bol productbezoeken (ALUVIO-project) */
+.visits-table{width:100%;border-collapse:collapse;font-size:12px}
+.visits-table th{text-align:right;font-weight:600;color:#8ea4c0;padding:6px 8px;border-bottom:1px solid #22324a;white-space:nowrap}
+.visits-table th:first-child,.visits-table td:first-child{text-align:left}
+.visits-table td{text-align:right;padding:8px;border-bottom:1px solid #182638;font-variant-numeric:tabular-nums}
+.visits-table td:first-child strong{display:block;font-weight:600}
+.visits-table td:first-child small{color:#7f93ae;font-size:10px}
+.visits-note{margin:8px 0 0;font-size:10.5px}
+@media (max-width:700px){.bol-visits .panel-body{overflow-x:auto}.visits-table{font-size:11px}.visits-table th,.visits-table td{padding:6px 5px}}
+
+/* ===== Design review: flat surfaces, strict alignment, one rhythm (presentation only) ===== */
+
+/* 1. Calm surfaces: no glow, no lift, no decorative halo */
+.green-dot,.brand-mark,.button.primary,.portfolio-legend-item span{box-shadow:none}
+.metric::after{display:none}
+[data-card-link]:hover{box-shadow:none}
+.overview-email-card:hover,.overview-email-card:focus-visible{box-shadow:none;transform:none}
+.notification-ribbon{box-shadow:none}
+.login-symbol,.login-symbol span{text-shadow:none}
+@media (max-width:820px){.sidebar:not(.open){box-shadow:none}.sidebar.open{box-shadow:1px 0 0 #1c2b43}}
+
+/* 2. One left and right edge for top bar, income block, content and footer */
+@media (min-width:1101px){.topbar{padding-inline:24px}.notification-center{margin-inline:24px}.footer{padding-inline:24px}}
+@media (min-width:701px) and (max-width:1100px){.topbar{padding-inline:18px}.notification-center{margin-inline:18px}.footer{padding-inline:18px}}
+@media (min-width:701px){
+  .notification-center{margin-top:var(--card-gap)}
+  .commerce-summary{margin-bottom:0;padding:12px 14px;border-radius:10px}
+  .notification-center>.notification-ribbon{margin-top:var(--card-gap)}
+  main{padding-top:var(--card-gap)}
+  .status-strip{margin:0 0 var(--card-gap)!important}
+  .onboarding{margin-bottom:calc(var(--card-gap) + 4px)}
+}
+
+/* 3. Desktop top bar: nothing touches, the update time breaks on a fixed place */
+@media (min-width:1100px){
+  .topbar{gap:16px}
+  .header-left{flex:1 1 auto;min-width:0}
+  .header-right{flex:0 0 auto}
+  .overview-topbar{flex:1 1 auto;gap:12px}
+  .overview-topbar .last-updated-inline{flex:0 0 auto;max-width:124px;font-size:10.5px;line-height:1.35;color:#8ea4c0}
+  .overview-topbar-refresh{width:38px;height:38px}
+  .topbar-orders{margin-left:4px;flex:0 0 auto}
+  .topbar-orders .order-status{min-width:112px}
+  .topbar-orders .order-status small{font-size:10px}
+}
+@media (min-width:1100px) and (max-width:1699px){.topbar:has(.overview-topbar:not([hidden])) .search-box{width:236px}}
+@media (min-width:1100px) and (max-width:1499px){.topbar .user-label,.topbar .header-divider{display:none}.overview-topbar .last-updated-inline{display:none}}
+@media (min-width:1100px) and (max-width:1279px){.topbar .search-box kbd{display:none}.topbar .search-box{width:170px}}
+
+/* 4. Income block: figures share one baseline grid with the total */
+.income-figure{text-decoration:none!important}
+.income-figure strong{font-variant-numeric:tabular-nums}
+.income-figure small{letter-spacing:.01em}
+@media (min-width:701px){
+  .income-grid{gap:16px}
+  .income-figure small{font-size:11.5px}
+  .income-figure strong{font-size:18px;letter-spacing:-.2px}
+  .income-total{padding-left:16px}
+  .income-total strong{font-size:22px}
+  .income-footnote{font-size:10.5px;margin-top:8px}
+  .commerce-summary .income-summary summary{font-size:11px;cursor:pointer;width:max-content}
+  .commerce-summary .income-summary p{font-size:11.5px;line-height:1.6;color:#a9bad0}
+}
+@media (max-width:700px){
+  .commerce-summary .income-figure{margin:0!important}
+  .commerce-summary .income-grid{column-gap:8px!important}
+  .commerce-summary .income-total{border-top:1px solid #22344d!important;margin-top:4px!important;padding-top:4px!important}
+}
+
+/* 5. Fact rows inside metric cards never run out of the card */
+.metric-facts{grid-template-columns:minmax(0,1fr)}
+.metric-facts>div{min-width:0;align-items:baseline}
+.metric-facts dt{flex:1 1 auto;white-space:normal;overflow:visible;overflow-wrap:break-word}
+.metric-facts dd{flex:0 0 auto;line-height:inherit}
+.metric-top li{align-items:baseline}
+.metric-top li strong{flex:0 0 auto}
+
+/* 6. Sales cards: three equal columns, labels wrap inside their own column, amounts stay on one line */
+.sales-panel{display:flex;flex-direction:column}
+.sales-panel>.sales-panel-footer{margin-top:auto}
+.sales-stat-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1fr);gap:12px;padding:16px 17px 14px}
+.sales-stat-grid>div+div{padding-left:12px}
+.sales-stat-grid>div>span{min-height:0;line-height:1.35;overflow-wrap:break-word;hyphens:auto}
+@supports (grid-template-rows:subgrid){
+  .sales-stat-grid{grid-template-rows:auto auto;row-gap:4px}
+  .sales-stat-grid>div{display:grid;grid-template-rows:subgrid;grid-row:span 2}
+  .sales-stat-grid>div>strong{align-self:start}
+}
+.sales-stat-grid strong{font-size:28px;line-height:1.15}
+.sales-stat-grid .sales-amount strong{font-size:16px;line-height:1.3;letter-spacing:-.2px;overflow-wrap:normal}
+.sales-amount strong>span{margin-bottom:2px;white-space:nowrap}
+.sales-stat-grid .sales-amount strong{padding-top:7px}
+.chart-controls{padding:0 17px 10px}
+.chart-note,.chart-message{padding:0 17px 10px;margin:0;line-height:1.5}
+.sales-figure figcaption{padding:4px 9px 0;line-height:1.4}
+@media (max-width:700px){
+  .sales-stat-grid{padding:12px 13px 12px;gap:10px}
+  .sales-stat-grid>div+div{padding-left:10px}
+  .sales-stat-grid strong{font-size:26px}
+  .chart-controls,.chart-note,.chart-message{padding-inline:13px}
+}
+
+/* 7. Growth, traffic and Bing cards: every control row starts on the same left edge; footer sits at the bottom */
+.growth-panel{display:flex;flex-direction:column}
+.growth-panel>footer{margin-top:auto}
+.growth-panel>.segmented{align-self:flex-start;margin:0 15px}
+.growth-chart-controls{justify-content:flex-start;padding:8px 15px 0}
+.growth-panel header{padding:0 15px 12px}
+.growth-panel>footer{padding:11px 15px}
+.growth-figure{margin:10px 8px 0}
+.growth-figure figcaption{padding-left:7px}
+.growth-metric>span{line-height:1.35;min-height:0}
+@supports (grid-template-rows:subgrid){
+  .growth-metrics{row-gap:0}
+  .growth-metric{display:grid;grid-template-rows:subgrid;grid-row:span 3;padding-bottom:10px}
+  .growth-metric strong{align-self:end}
+  .growth-metric small{align-self:start}
+}
+@media (max-width:700px){
+  .growth-panel>.segmented,.growth-chart-controls .segmented,.app-widget .growth-chart-controls .segmented{display:flex;flex-wrap:wrap;align-self:stretch;width:auto;max-width:none}
+  .growth-panel>.segmented{margin:0 13px}
+  .growth-chart-controls{padding:8px 13px 0}
+  .growth-chart-controls>.segmented{flex:1 1 100%}
+  .growth-panel>.segmented button,.growth-chart-controls .segmented button{flex:1 1 auto;padding:0 10px;font-size:11.5px}
+  .growth-panel header{padding:0 13px 10px}
+  .growth-panel>footer{padding:10px 13px}
+}
+
+/* 8. Social cards: figure column keeps one size, text values do not shout */
+.social-growth-stats strong{font-size:18px;line-height:1.25}
+.social-growth-stats>div:nth-child(2) strong{font-size:15px;font-weight:650}
+.overview-email-card .panel-body strong{font-size:16px;line-height:1.3}
+
+/* 9. Tasks, AI and leads: same panel padding and type scale as the rest */
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:18px;height:18px;min-width:18px;padding:0;margin:0;border:1.5px solid #3b506e;border-radius:5px;background:#0d1a2c center/12px 12px no-repeat;cursor:pointer;flex:none;vertical-align:middle}
+input[type=checkbox]:hover{border-color:#5a7dab}
+input[type=checkbox]:checked{border-color:#3d7be0;background-color:#2f6cd3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.3l2.3 2.3 4.7-5'/%3E%3C/svg%3E")}
+input[type=checkbox]:focus-visible{outline:2px solid #8dbbff;outline-offset:2px}
+.consent-label input{width:18px;height:18px;margin-top:1px}
+.tasks-panel{padding:14px 15px 6px}
+.task-filter{margin:0 0 12px}
+.task-bulk{gap:10px 12px;padding:10px 12px;border:1px solid #22344d;border-radius:8px;background:#0f1d30;font-size:12px;color:#a9bad0}
+.task-bulk label{margin:0;font-size:12px;color:#dce8f7}
+.task-bulk>span{margin-right:auto;font-size:12px}
+.task-bulk .button{min-height:34px;padding:6px 12px}
+.tasks-panel .task-row{padding:13px 0;align-items:flex-start}
+.tasks-panel .task-row .task-select{margin-top:0}
+.aside-note{padding:14px 15px}
+.aside-note h2{margin-bottom:8px}
+.report-picker>.panel-body,.affiliate-report>.panel-body{padding:14px 15px}
+.report-picker h2,.affiliate-report h2{margin:0 0 6px}
+.report-picker .panel-body>p,.affiliate-report .panel-body>p{max-width:78ch;margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+.affiliate-report .panel-body>small{display:block;max-width:78ch;font-size:11px;line-height:1.55;color:#8ea4c0}
+.affiliate-report .modal-actions{justify-content:flex-start;margin:12px 0}
+.ai-card{padding:16px 17px}
+.ai-card form>label:first-child{margin-top:0}
+.ai-layout>aside{display:grid;gap:var(--card-gap);align-content:start;min-width:0}
+.ai-layout+.layout-item{margin-top:var(--card-gap)}
+@media (min-width:821px){
+  #report-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;align-items:end;max-width:900px}
+  #report-form>label{margin:12px 0 6px}
+  #report-form>label[for=report-type]{grid-area:1/1}#report-type{grid-area:2/1}
+  #report-form>label[for=report-project]{grid-area:1/2}#report-project{grid-area:2/2}
+  #report-form>label[for=report-format]{grid-area:1/3}#report-format{grid-area:2/3}
+  #report-form>.consent-label{grid-column:1/-1;margin:12px 0 0}
+  #report-form>.button{grid-column:1;justify-self:start;margin-top:14px}
+}
+.notice{margin-bottom:var(--card-gap);padding:11px 14px;line-height:1.55}
+.affiliate-statuses{margin:var(--card-gap) 0}
+.affiliate-sites{margin:var(--card-gap) 0;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.affiliate-status{padding:13px 15px;gap:4px;border-top-width:2px}
+.affiliate-status>span{font-size:12px;color:#a9bad0}
+.affiliate-status>strong{font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+.affiliate-status>small{font-size:11.5px;color:#8ea4c0;font-variant-numeric:tabular-nums}
+.affiliate-site{padding:14px 15px}
+.affiliate-site .growth-metrics{padding:12px 0 4px}
+@media (max-width:700px){
+  #main .affiliate-statuses.layout-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #main .affiliate-statuses.layout-grid>.layout-item{grid-column:auto!important}
+  .affiliate-report .modal-actions .button{flex:1 1 auto}
+  .task-bulk .button{min-height:44px;flex:1 1 0}
+  .task-bulk>span{flex:1 1 40%}
+  .tasks-panel{padding:12px 12px 4px}
+}
+
+/* 10. Mobile: tidy leftovers */
+@media (max-width:700px){
+  /* newest period of the wide chart is in view first; swipe back for history */
+  .portfolio-chart-wrap{direction:rtl}
+  .portfolio-chart-wrap>*{direction:ltr}
+  .portfolio-legend-item{min-height:44px;font-size:11px;padding:6px 12px}
+  .portfolio-legend{gap:6px}
+  /* language links: a full-height tap row without loose gaps */
+  .project-card small a{justify-content:flex-start;min-width:0;padding-right:8px}
+  .project-site{margin:0}
+  /* a fold already carries its own title */
+  .mobile-fold-content>.section-heading:first-child>h2:only-child,.mobile-fold-content>.section-heading:first-child:has(>h2:only-child){display:none}
+  .mobile-fold-content>.section-heading{margin:0 0 8px}
+  .overview-topbar-refresh{min-width:44px;min-height:44px;width:44px;height:44px}
+  .topbar:has(.overview-topbar:not([hidden])) .layout-toggle-host .button{min-height:44px}
+  .topbar-orders .order-status{padding:2px 8px;min-width:92px;font-variant-numeric:tabular-nums}
+  .notice{margin-bottom:8px}
+  .connection-grid,.view-grid{margin-top:0}
+}
+
+/* 11. Readable minimum type on desktop (labels and meta lines were 9–10px) */
+@media (min-width:701px){
+  .metric-label{font-size:11.5px;line-height:1.35}
+  .metric-meta{font-size:10.5px;line-height:1.4}
+  .metric-facts>div{font-size:11.5px}
+  .metric-top li{font-size:11.5px}
+  .metric-top-compact li,.metric.compact-list .metric-top-compact li{font-size:11px;line-height:1.45}
+  .growth-metric>span{font-size:10.5px}
+  .growth-metric small{font-size:10.5px;line-height:1.5}
+  .growth-panel header span{font-size:10.5px;letter-spacing:.04em}
+  .growth-panel footer,.sales-panel-footer p,.sales-panel-footer>div,.sales-panel-footer button{font-size:11px;line-height:1.6}
+  .growth-figure figcaption,.sales-figure figcaption{font-size:11px}
+  .growth-panel .segmented button{font-size:11px;padding:6px 9px}
+  .sales-stat-grid>div>span{font-size:11px}
+  .event-content{font-size:11.5px}
+  .event-time{font-size:10.5px}
+  .section-heading p{font-size:11.5px}
+  .status-strip{font-size:11px}
+  .pill{font-size:10.5px}
+  .project-card-bottom .pill{font-size:10px}
+  .log-row small{font-size:10.5px}
+  .footer{font-size:10.5px}
+  .task-details,.task-id{font-size:11px}
+  .onboarding p{font-size:12px}
+  .onboarding strong{font-size:13px}
+}
+
+/* 12. Details */
+.project-card{display:flex;flex-direction:column}
+.project-card>.project-card-bottom{margin-top:auto}
+.project-card>.project-subsection:last-of-type{margin-bottom:11px}
+.task-check{border-radius:50%}
+.search-box input{text-overflow:ellipsis}
+.phone-push-panel{margin-bottom:var(--card-gap);padding:14px 15px}
+.project-tasks-count{align-items:center}
+@media (min-width:701px){.connection-last{font-size:10.5px}.phone-push-panel p{font-size:11.5px}.push-controls small{font-size:11.5px}}
+/* 13. Tablet widths: the overview top bar stays inside the screen */
+@media (min-width:701px) and (max-width:1099px){
+  .topbar{gap:12px}
+  .header-left,.header-right{min-width:0}
+  .topbar .user-label,.topbar .header-divider,.overview-topbar .last-updated-inline{display:none}
+  .topbar:has(.overview-topbar:not([hidden])) .search-box{width:150px;flex:0 1 150px;min-width:0}
+  .topbar .search-box kbd{display:none}
+}
+@media (min-width:701px) and (max-width:1099px){.heading-actions{flex-wrap:wrap;justify-content:flex-end}.page-heading>div:first-child{min-width:0}}
+
+/* Central growth overview: stable position when switching measure or period.
+   Chart and forecast always side by side, period buttons keep their place, note has a fixed width. */
+.portfolio-analysis-layout .portfolio-controls{flex-wrap:wrap}.portfolio-analysis-layout .segmented{flex-wrap:nowrap}
+.portfolio-period-control .segmented button:disabled{opacity:.35;cursor:not-allowed}
+@media (min-width:701px){.portfolio-period-control>.portfolio-period{flex:0 0 230px;text-align:left}}
+
+/* Changelog card (Wijzigingen websites & apps): fills the free space next to Offerteklikken. */
+.metrics .metric.changes-card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.changes-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.changes-head .metric-label{margin:0}
+.changes-add{min-height:34px;padding:0 12px;font-size:12px}
+.changes-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.changes-list li{display:grid;grid-template-columns:58px minmax(90px,140px) minmax(0,1fr) auto;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line,#1c2b43);font-size:12.5px;min-width:0}
+.changes-list li:first-child{border-top:0}
+.changes-list time{color:var(--muted,#91a2ba);font-variant-numeric:tabular-nums;white-space:nowrap}
+.changes-project{color:#9fb8ff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.changes-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text,#e8eef8)}
+.changes-list small{font-size:10px;color:var(--muted,#91a2ba);border:1px solid var(--line,#1c2b43);border-radius:999px;padding:1px 7px}
+.changes-delete{background:none;border:0;color:var(--muted,#91a2ba);font-size:16px;line-height:1;cursor:pointer;padding:0 4px;min-height:0}
+.changes-delete:hover{color:#ff8d96}
+.changes-empty{font-size:12.5px;margin:0}
+@media (min-width:701px){.metrics.layout-grid>.layout-item:has(>.changes-card),.metrics>.changes-card{grid-column:span 2!important}}
+@media (min-width:701px) and (max-width:1100px){.metrics.layout-grid>.layout-item:has(>.changes-card),.metrics>.changes-card{grid-column:1/-1!important}}
+@media (max-width:700px){.metrics.layout-grid>.layout-item:has(>.changes-card),.metrics>.changes-card{grid-column:1/-1!important}}
+@media (max-width:700px){
+  .changes-list li{grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"time project del" "text text text";row-gap:3px;padding:9px 0}
+  .changes-list time{grid-area:time}.changes-project{grid-area:project}.changes-text{grid-area:text;white-space:normal}
+  .changes-list small,.changes-delete{grid-area:del}
+  .changes-delete{min-width:44px;min-height:44px;margin:-14px -10px -14px 0}
+}
+
+/* Promotion markers in the central growth chart and promo badge in the changelog. */
+.portfolio-promo line{stroke:#f5b95f;stroke-width:2;stroke-dasharray:5 4;opacity:1}.portfolio-promo circle{fill:#f5b95f;stroke:#0b1220;stroke-width:2}.portfolio-promo{cursor:help}
+.changes-promo{color:#f5b95f;font-weight:700;font-size:11px;margin-right:4px}
+.portfolio-promo-legend{color:#f5b95f;cursor:default}
+
+/* Demo mode badge. */
+#demo-badge{position:fixed;right:12px;bottom:12px;z-index:60;padding:6px 12px;border-radius:999px;background:#f5b95f;color:#1b1203;font:700 11px/1 system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 2px 10px #0006}
+@media (max-width:900px){#demo-badge{bottom:78px}}
+
+/* Changelog row actions: promo toggle + delete. */
+.changes-actions{display:inline-flex;align-items:center;gap:2px}
+.changes-promo-toggle{background:none;border:0;color:var(--muted,#91a2ba);font-size:12px;line-height:1;cursor:pointer;padding:0 6px;min-height:0;opacity:.55}
+.changes-promo-toggle:hover{opacity:1;color:#f5b95f}.changes-promo-toggle.on{color:#f5b95f;opacity:1}
+@media (max-width:700px){.changes-actions{grid-area:del}.changes-promo-toggle{min-width:44px;min-height:44px;margin:-14px 0 -14px 0;font-size:15px}}
+/* Persistent warning for failing connections. */
+.source-alert{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:12px 14px;border:1px solid #8a3b46;border-radius:10px;background:linear-gradient(90deg,#2a1219,#16121c)}
+.source-alert-icon{flex:0 0 28px;height:28px;border-radius:50%;background:#ff6b78;color:#1a0a0e;font-weight:800;display:grid;place-items:center}
+.source-alert-copy{flex:1 1 auto;min-width:0;display:grid;gap:2px}.source-alert-copy strong{color:#ffb3ba}.source-alert-copy span{color:#e4c2c7;font-size:13px}
+.source-alert .notification-action{flex:0 0 auto;white-space:nowrap}
+.notification-alert .notification-dot{background:#ff6b78}
+@media (max-width:700px){.source-alert{flex-wrap:wrap;align-items:flex-start}.source-alert .notification-action{margin-left:40px}}
+
+/* Project page: one compact grid, cards keep their natural height (no stretched empty cards). */
+.project-overview-grid{align-items:start}
+.project-overview-grid>*,.project-overview-grid>.layout-item{align-self:start;height:auto!important;min-height:0!important}
+.project-overview-grid .sales-panel,.project-overview-grid .growth-panel{height:auto;min-height:0}
+.project-overview-grid .sales-panel .empty-state{min-height:0;padding:12px 14px}
+.project-detail-top{margin-bottom:10px}
+/* Overview: ALUVIO cards (bol, Shopify) no longer stretch to the height of the website cards next to them. */
+.metric-facts .fact-link{color:inherit;text-decoration:none;border-bottom:1px dashed currentColor}
+.metric-facts .fact-link:hover{color:var(--accent,#0a7)}
+html{scroll-padding-top:72px}
+.project-overview-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))!important}
+/* Overview: alle kaarten in een rij even hoog; wijzigingenkaart op een eigen volle rij. */
+.metric-groups{align-items:stretch}
+.metric-group{display:flex;flex-direction:column}
+.metric-group>.metrics{flex:1 1 auto}
+.metric-group>.metrics.layout-grid{grid-auto-rows:1fr}
+.changes-row{margin:0 0 14px}
+.changes-row>.metrics.layout-grid>.layout-item,.changes-row>.metrics>.changes-card{grid-column:1/-1!important}
+@media(min-width:1400px){.metric-groups{grid-template-columns:2fr 4fr!important}.metric-group[aria-label="Websites"]>.metrics.layout-grid,.metric-group[aria-label="Websites"]>.metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important}.metric-group[aria-label="ALUVIO"]>.metrics.layout-grid,.metric-group[aria-label="ALUVIO"]>.metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:1400px){.metric-groups:has(.awin-on){grid-template-columns:2fr 5fr!important}.metric-group[aria-label="Websites"]:has(.awin-on)>.metrics.layout-grid,.metric-group[aria-label="Websites"]:has(.awin-on)>.metrics{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+.source-alert-close{flex:0 0 auto;width:30px;height:30px;border:1px solid #8a3b46;border-radius:8px;background:transparent;color:#ffb3ba;font-size:20px;line-height:1;cursor:pointer}
+.source-alert-close:hover{background:rgba(255,107,120,.15)}
+@media (max-width:700px){.source-alert-close{position:absolute;top:8px;right:8px}.source-alert{position:relative;padding-right:46px}}
+@media(min-width:1800px){.metric-groups:has(.ads-on){grid-template-columns:3fr 5fr!important}.metric-group[aria-label="ALUVIO"]:has(.ads-on)>.metrics.layout-grid,.metric-group[aria-label="ALUVIO"]:has(.ads-on)>.metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* Verkeer per website: vier compacte kaarten naast elkaar op desktop, kleiner op mobiel */
+.traffic-sites .growth-metric strong{font-size:18px;margin:2px 0 3px}
+.traffic-sites .growth-panel header h3{font-size:14px}
+.traffic-sites .growth-panel header{padding-bottom:8px}
+.traffic-sites .growth-metrics{padding:9px 12px}
+.traffic-sites .segmented button{min-height:26px;padding:0 8px;font-size:11px}
+.traffic-sites .growth-chart-controls{padding:6px 12px 0}
+.traffic-sites .growth-panel>.segmented{margin:0 12px}
+.traffic-sites .growth-panel>footer{padding:8px 12px;font-size:10.5px}
+.traffic-sites svg{max-height:130px}
+@media(min-width:1100px){.growth-board.traffic-sites{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:700px){.traffic-sites .growth-metric strong{font-size:16px}.traffic-sites svg{max-height:100px}}
+
+
+/* Use the same social and mail cards at every screen width. */
+.overview-social-mail .social-growth-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.overview-social-mail :is(.social-growth-card, .overview-email-card) {
+  min-height: 0;
+}
+.overview-social-mail .overview-email-card {
+  grid-column: auto;
+}
+@media (max-width: 1050px) {
+  .overview-social-mail .social-growth-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .overview-social-mail .panel-heading,
+  .overview-social-mail .panel-body,
+  .overview-social-mail .panel-footer {
+    padding: 8px 10px;
+  }
+  .overview-social-mail .panel-heading {
+    min-height: 0;
+    flex-wrap: wrap;
+  }
+  .overview-social-mail .social-growth-stats {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+.bol-promotion { margin-block: 0 16px; }
+.bol-promotion .panel-body { display: grid; gap: 10px; }
+.bol-promotion .panel-body p { margin: 0; }
+.bol-promotion-list { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.bol-promotion-list li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #2a405c;
+}
+.bol-promotion-list small { display: block; color: #91a5c0; }
+.bol-promotion-list time { color: #91a5c0; }
+.bol-promotion-list .pill { white-space: nowrap; }
+
+.overview-lead-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--card-gap, 10px);
+  margin-bottom: 14px;
+}
+.overview-lead-pair > * { min-width: 0; }
+.metric.overview-offer-card { min-height: 0; border: 1px solid #bc763e; border-top: 3px solid #f5a35c; }
+.overview-offer-top::before { content: "Meest aangeklikt"; color: #a7bad2; font-size: 11px; }
+.overview-lead-pair .overview-bing-card,
+.overview-lead-pair .overview-freelance-card {
+  border: 2px solid color-mix(in srgb, var(--activity-color) 65%, #192538);
+}
+.overview-bing-card { --activity-color: #4de4cf; }
+.overview-freelance-card { --activity-color: #c6a6ff; }
+.overview-lead-pair .has-activity {
+  border-color: var(--activity-color);
+  background: color-mix(in srgb, var(--activity-color) 12%, #101e31);
+}
+@media (max-width: 700px) {
+  .overview-lead-pair { margin-bottom: 6px; }
+}
+.overview-freelance-card .panel-heading { flex-wrap: wrap; gap: 5px; }
+.overview-freelance-card .panel-heading small { color: #a7bad2; overflow-wrap: anywhere; }
+.overview-freelance-card .metric-top { margin-top: 0; }
+.overview-freelance-card .panel-body p { margin: 6px 0 0; }
+@media (max-width: 700px) {
+  .overview-offer-card,
+  .overview-freelance-card .panel-heading,
+  .overview-freelance-card .panel-body { padding: 8px 10px; }
+  .overview-offer-card .metric-icon { display: none; }
+  .overview-offer-top li span { white-space: normal; overflow-wrap: anywhere; }
+  .overview-offer-card .metric-facts dt { white-space: normal; }
+  .overview-freelance-card .panel-heading h2 { font-size: 14px; overflow-wrap: anywhere; }
+}
+
+.notification-center .commerce-summary {
+  border: 2px solid #57bce9;
+}
+.notification-center .commerce-summary.has-activity {
+  border-color: #76f4c5;
+  background: #14302f;
+}
+@media (max-width: 700px) {
+  :root { --card-gap: 4px; }
+  .notification-center .commerce-summary { padding: 6px 8px; row-gap: 3px; }
+  .commerce-summary .earnings-period { margin-top: 0; }
+  .commerce-summary .income-grid { gap: 4px; padding-top: 0; }
+  .commerce-summary .income-footnote { margin: 0; }
+  .commerce-summary .income-summary summary { min-height: 30px; }
+  .metric-groups { row-gap: 6px !important; margin-bottom: 6px; }
+  .metric-groups .metric-group-title { margin-block: 0 4px; }
+  .metric-groups .metrics.layout-grid { grid-auto-rows: auto; }
+  .metric-groups .metrics .metric { min-height: 0; padding: 7px 8px; }
+  .metric-groups .metrics .metric .metric-meta { margin-top: 4px; padding-top: 0; }
+  .metric-groups .metric-facts { margin-top: 4px; padding-top: 4px; gap: 1px; }
+  .overview-lead-pair, .changes-row, .bol-promotion, .overview-social-mail { margin-bottom: 6px; }
+}
+
+@media (max-width: 700px) {
+  main:has(.overview-lead-pair) { --card-gap: 2px; }
+  main:has(.overview-lead-pair) .metric-groups { gap: 2px !important; margin-bottom: 2px; }
+  main:has(.overview-lead-pair) .metric-group { gap: 0; margin-block: 0 2px; }
+  main:has(.overview-lead-pair) .metric-group-title { margin: 0 0 2px !important; padding-block: 0; }
+  main:has(.overview-lead-pair) :is(.overview-lead-pair, .bol-promotion, .overview-social-mail) { margin-bottom: 2px; }
+  main:has(.overview-lead-pair) .overview-social-mail > .section-heading { margin: 4px 0 2px !important; }
+  .notification-center:has(.commerce-summary) { margin-bottom: 0; }
+}
+
+@media (max-width: 700px) {
+  #notification-center:has(.commerce-summary) {
+    margin-block: 0;
+    padding-bottom: 0;
+  }
+  #notification-center .commerce-summary { margin-bottom: 0 !important; }
+  #main:has(.overview-lead-pair) { padding-top: 0 !important; }
+  #main:has(.overview-lead-pair) .status-strip { display: none; }
+  #main .metric-group[aria-label="ALUVIO"] > .metrics {
+    column-gap: 1px !important;
+  }
+  #main .metric-group[aria-label="ALUVIO"] > .metric-group-title {
+    line-height: 1;
+    margin-bottom: 1px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  #main .metric-group[aria-label="ALUVIO"] :is(.metric.teal, .metric.orange) {
+    padding-block: 5px;
+    row-gap: 2px;
+  }
+  #main .metric-group[aria-label="ALUVIO"] :is(.metric.teal, .metric.orange) .metric-value {
+    line-height: 1;
+    margin-block: 2px;
+  }
+  #main .metric-group[aria-label="ALUVIO"] :is(.metric.teal, .metric.orange) .metric-facts {
+    margin-top: 2px;
+    padding-top: 2px;
+  }
+}

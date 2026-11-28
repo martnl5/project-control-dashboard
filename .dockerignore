@@ -1,0 +1,9 @@
+data
+node_modules
+.git
+.env
+*.zip
+test
+*.md
+installeren.sh
+backup.sh
